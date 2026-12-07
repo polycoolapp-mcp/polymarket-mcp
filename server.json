@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.polycoolapp/polymarket",
+  "title": "Polycool Polymarket MCP",
+  "description": "Free Polymarket data: top traders, smart money, whale trades, leaderboard and market stats.",
+  "version": "0.1.1",
+  "websiteUrl": "https://polycoolapp.com/polymarket-mcp",
+  "repository": {
+    "url": "https://github.com/polycoolapp-mcp/polymarket-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://polycoolapp.com/mcp"
+    }
+  ]
+}
