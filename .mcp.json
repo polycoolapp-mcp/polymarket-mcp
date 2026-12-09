@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "polymarket": { "type": "http", "url": "https://polycoolapp.com/mcp" }
+  }
+}
