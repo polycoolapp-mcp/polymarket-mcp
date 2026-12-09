@@ -1,0 +1,11 @@
+{
+  "name": "polymarket-mcp",
+  "version": "0.1.0",
+  "description": "Free, read-only Polymarket data for Gemini CLI: market odds, top traders, smart money, whale trades, PnL leaderboard and market stats. No API key.",
+  "mcpServers": {
+    "polymarket": {
+      "httpUrl": "https://polycoolapp.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
