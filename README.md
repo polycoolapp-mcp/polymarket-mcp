@@ -6,6 +6,8 @@
 - REST API: https://polycoolapp.com/api/v1 (OpenAPI: https://polycoolapp.com/api/v1/openapi.json)
 - Docs: https://polycoolapp.com/polymarket-mcp
 
+[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?style=flat-square)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Polycool&connectorUrl=https%3A%2F%2Fpolycoolapp.com%2Fmcp) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522polycool%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fpolycoolapp.com%252Fmcp%2522%257D) [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=polycool&config=%7B%22url%22%3A%22https%3A%2F%2Fpolycoolapp.com%2Fmcp%22%7D) [![Polycool Polymarket MCP connector on Glama](https://glama.ai/mcp/connectors/com.polycoolapp/polymarket/badges/score.svg)](https://glama.ai/mcp/connectors/com.polycoolapp/polymarket)
+
 ## Connect
 
 Claude Code:
@@ -34,7 +36,15 @@ VS Code (.vscode/mcp.json):
 }
 ```
 
-claude.ai and ChatGPT: add a custom connector with the URL https://polycoolapp.com/mcp (no authentication).
+claude.ai: [this link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Polycool&connectorUrl=https%3A%2F%2Fpolycoolapp.com%2Fmcp) opens Settings, Connectors with Polycool filled in, you confirm. Or add a custom connector with the URL https://polycoolapp.com/mcp (no authentication).
+
+ChatGPT: add a custom connector with the URL https://polycoolapp.com/mcp (no authentication).
+
+Codex: `codex mcp add polycool --url https://polycoolapp.com/mcp` · Gemini CLI: `gemini mcp add --transport http polycool https://polycoolapp.com/mcp`
+
+## On Glama
+
+The [Glama listing](https://glama.ai/mcp/connectors/com.polycoolapp/polymarket) shows every tool of the server and its quality score.
 
 ## Tools
 
