@@ -3,7 +3,7 @@
   "name": "com.polycoolapp/polymarket",
   "title": "Polycool Polymarket MCP",
   "description": "Free Polymarket data: market odds, top traders, smart money, whale trades, leaderboard and stats.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "websiteUrl": "https://polycoolapp.com/polymarket-mcp",
   "remotes": [
     {
@@ -14,5 +14,14 @@
   "repository": {
     "url": "https://github.com/polycoolapp-mcp/polymarket-mcp",
     "source": "github"
-  }
+  },
+  "icons": [
+    {
+      "src": "https://polycoolapp.com/favicon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ]
 }
