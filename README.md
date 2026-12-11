@@ -42,6 +42,25 @@ ChatGPT: add a custom connector with the URL https://polycoolapp.com/mcp (no aut
 
 Codex: `codex mcp add polycool --url https://polycoolapp.com/mcp` · Gemini CLI: `gemini mcp add --transport http polycool https://polycoolapp.com/mcp`
 
+## Claude skill and Claude Code plugin
+
+The [`polymarket` skill](skills/polymarket/SKILL.md) teaches Claude which call answers which Polymarket question (odds, price history, top traders, smart money, whales) and how to present the figures. It uses the MCP tools when they are connected, and the REST API otherwise.
+
+Claude Code, skill and MCP server in one plugin:
+
+```
+/plugin marketplace add polycoolapp-mcp/polymarket-mcp
+/plugin install polycool-polymarket@polycool
+```
+
+Any agent that reads skills (Claude Code, Codex, Cursor, Gemini CLI...):
+
+```
+npx skills add polycoolapp-mcp/polymarket-mcp
+```
+
+claude.ai: download [polymarket-skill.zip](polymarket-skill.zip), then Settings > Capabilities > Skills > Upload skill. Add the connector above too, so the skill can reach the data.
+
 ## On Glama
 
 The [Glama listing](https://glama.ai/mcp/connectors/com.polycoolapp/polymarket) shows every tool of the server and its quality score.
