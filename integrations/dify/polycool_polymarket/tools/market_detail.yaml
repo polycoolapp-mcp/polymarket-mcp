@@ -1,0 +1,58 @@
+identity:
+  name: market_detail
+  author: polycool
+  label:
+    en_US: Polymarket market detail
+description:
+  human:
+    en_US: "One Polymarket event in full: every outcome's price, bid, ask, spread, volume, liquidity, end date and price history."
+  llm: "Read one Polymarket event in full with its price history. Give a polymarket.com link or a slug (search_markets returns slugs)."
+parameters:
+- name: market
+  type: string
+  required: true
+  label:
+    en_US: Market
+  human_description:
+    en_US: "A polymarket.com event or market link, or a slug, e.g. fed-decision-in-january"
+  llm_description: "A polymarket.com event or market link, or a slug, e.g. fed-decision-in-january"
+  form: llm
+- name: history
+  type: select
+  required: false
+  label:
+    en_US: History
+  human_description:
+    en_US: Price history window, 1d hourly, 1w every 4 hours, 1m or max daily, none to skip it
+  llm_description: Price history window, 1d hourly, 1w every 4 hours, 1m or max daily, none to skip it
+  form: llm
+  default: 1w
+  options:
+  - value: 1d
+    label:
+      en_US: 1d
+  - value: 1w
+    label:
+      en_US: 1w
+  - value: 1m
+    label:
+      en_US: 1m
+  - value: max
+    label:
+      en_US: max
+  - value: none
+    label:
+      en_US: none
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Markets listed for a multi-outcome event, 1 to 30
+  llm_description: Markets listed for a multi-outcome event, 1 to 30
+  form: llm
+  default: 10
+extra:
+  python:
+    source: tools/market_detail.py

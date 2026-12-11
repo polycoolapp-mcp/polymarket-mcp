@@ -1,0 +1,46 @@
+identity:
+  name: leaderboard
+  author: polycool
+  label:
+    en_US: Polymarket leaderboard
+description:
+  human:
+    en_US: Polymarket profit leaderboard for today, this week, this month or all time.
+  llm: Polymarket profit leaderboard for a period (day, week, month or all).
+parameters:
+- name: period
+  type: select
+  required: false
+  label:
+    en_US: Period
+  human_description:
+    en_US: Period
+  llm_description: Period
+  form: llm
+  default: day
+  options:
+  - value: day
+    label:
+      en_US: day
+  - value: week
+    label:
+      en_US: week
+  - value: month
+    label:
+      en_US: month
+  - value: all
+    label:
+      en_US: all
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Rows to return, 1 to 10
+  llm_description: Rows to return, 1 to 10
+  form: llm
+  default: 10
+extra:
+  python:
+    source: tools/leaderboard.py

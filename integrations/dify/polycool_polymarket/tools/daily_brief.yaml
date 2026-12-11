@@ -1,0 +1,13 @@
+identity:
+  name: daily_brief
+  author: polycool
+  label:
+    en_US: Polymarket daily brief
+description:
+  human:
+    en_US: "Polymarket today in one call: volume, open interest, top trader of the day, week, month and all time, smart money consensus and the biggest whale trades."
+  llm: "Polymarket today in one call. Use it for a market recap or a broad question."
+parameters: []
+extra:
+  python:
+    source: tools/daily_brief.py
