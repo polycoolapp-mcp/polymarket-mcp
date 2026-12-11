@@ -1,0 +1,46 @@
+identity:
+  name: arbitrage
+  author: polycool
+  label:
+    en_US: Polymarket vs Kalshi gaps
+description:
+  human:
+    en_US: "The same NBA, NFL and NHL games priced on Polymarket and Kalshi, with the cost of buying both sides and the gap left."
+  llm: "Polymarket vs Kalshi price gaps on NBA, NFL and NHL games. Polymarket taker fee included, Kalshi fee not included. A positive gap is rare and small."
+parameters:
+- name: league
+  type: select
+  required: false
+  label:
+    en_US: League
+  human_description:
+    en_US: Which league
+  llm_description: Which league
+  form: llm
+  default: all
+  options:
+  - value: all
+    label:
+      en_US: all
+  - value: nba
+    label:
+      en_US: nba
+  - value: nfl
+    label:
+      en_US: nfl
+  - value: nhl
+    label:
+      en_US: nhl
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Rows to return, 1 to 30
+  llm_description: Rows to return, 1 to 30
+  form: llm
+  default: 10
+extra:
+  python:
+    source: tools/arbitrage.py
