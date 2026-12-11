@@ -1,0 +1,47 @@
+identity:
+  name: whale_trades
+  author: polycool
+  label:
+    en_US: Polymarket whale trades
+description:
+  human:
+    en_US: Polymarket trades of $10,000 or more in the last 24 hours, by size, by
+      time, by market or by wallet.
+  llm: Polymarket whale trades ($10,000 or more) in the last 24 hours.
+parameters:
+- name: view
+  type: select
+  required: false
+  label:
+    en_US: View
+  human_description:
+    en_US: Which list
+  llm_description: Which list
+  form: llm
+  default: largest
+  options:
+  - value: largest
+    label:
+      en_US: largest
+  - value: latest
+    label:
+      en_US: latest
+  - value: markets
+    label:
+      en_US: markets
+  - value: wallets
+    label:
+      en_US: wallets
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Rows to return, 1 to 20
+  llm_description: Rows to return, 1 to 20
+  form: llm
+  default: 10
+extra:
+  python:
+    source: tools/whale_trades.py

@@ -1,0 +1,33 @@
+identity:
+  name: trader_profile
+  author: polycool
+  label:
+    en_US: Polymarket trader profile
+description:
+  human:
+    en_US: Profile of one Polymarket trader by name or wallet address. All-time profit,
+      volume, true win rate, markets won and lost, category rankings and latest trades.
+  llm: Profile of one Polymarket trader. Input a trader name or a wallet address (0x...).
+parameters:
+- name: trader
+  type: string
+  required: true
+  label:
+    en_US: Trader
+  human_description:
+    en_US: Trader name or wallet address (0x...)
+  llm_description: Trader name or wallet address (0x...)
+  form: llm
+- name: recent
+  type: number
+  required: false
+  label:
+    en_US: Recent
+  human_description:
+    en_US: How many recent trades to include, 0 to 10
+  llm_description: How many recent trades to include, 0 to 10
+  form: llm
+  default: 5
+extra:
+  python:
+    source: tools/trader_profile.py

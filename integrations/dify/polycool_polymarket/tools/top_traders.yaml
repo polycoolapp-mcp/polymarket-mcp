@@ -1,0 +1,115 @@
+identity:
+  name: top_traders
+  author: polycool
+  label:
+    en_US: Top Polymarket traders
+description:
+  human:
+    en_US: The 10 most profitable Polymarket traders overall or in one category (politics,
+      sports, crypto, esports, tennis, nba, economics and more), with profit, volume
+      and win rate.
+  llm: Top Polymarket traders by all-time profit in a category. Use for questions
+    like 'best Polymarket politics traders'.
+parameters:
+- name: category
+  type: select
+  required: false
+  label:
+    en_US: Category
+  human_description:
+    en_US: Ranking to read
+  llm_description: Ranking to read
+  form: llm
+  default: overall
+  options:
+  - value: overall
+    label:
+      en_US: overall
+  - value: politics
+    label:
+      en_US: politics
+  - value: sports
+    label:
+      en_US: sports
+  - value: crypto
+    label:
+      en_US: crypto
+  - value: crypto-updown
+    label:
+      en_US: crypto-updown
+  - value: finance
+    label:
+      en_US: finance
+  - value: economics
+    label:
+      en_US: economics
+  - value: tech
+    label:
+      en_US: tech
+  - value: culture
+    label:
+      en_US: culture
+  - value: mentions
+    label:
+      en_US: mentions
+  - value: weather
+    label:
+      en_US: weather
+  - value: esports
+    label:
+      en_US: esports
+  - value: cs2
+    label:
+      en_US: cs2
+  - value: lol
+    label:
+      en_US: lol
+  - value: dota2
+    label:
+      en_US: dota2
+  - value: valorant
+    label:
+      en_US: valorant
+  - value: tennis
+    label:
+      en_US: tennis
+  - value: soccer
+    label:
+      en_US: soccer
+  - value: basketball
+    label:
+      en_US: basketball
+  - value: nfl
+    label:
+      en_US: nfl
+  - value: nhl
+    label:
+      en_US: nhl
+  - value: ncaa
+    label:
+      en_US: ncaa
+  - value: ufc
+    label:
+      en_US: ufc
+  - value: f1
+    label:
+      en_US: f1
+  - value: rising
+    label:
+      en_US: rising
+  - value: winrate
+    label:
+      en_US: winrate
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Rows to return, 1 to 10
+  llm_description: Rows to return, 1 to 10
+  form: llm
+  default: 10
+extra:
+  python:
+    source: tools/top_traders.py
