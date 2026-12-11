@@ -1,0 +1,59 @@
+identity:
+  name: search_markets
+  author: polycool
+  label:
+    en_US: Search Polymarket markets
+description:
+  human:
+    en_US: "Find Polymarket markets by topic (fed rate, bitcoin, super bowl, election) with the current odds of every outcome."
+  llm: "Search Polymarket markets by topic words and read current odds. A price of 0.62 means 62% implied probability. Returns each event's slug, usable with market_detail."
+parameters:
+- name: q
+  type: string
+  required: true
+  label:
+    en_US: Topic
+  human_description:
+    en_US: "Topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl"
+  llm_description: "Topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl"
+  form: llm
+- name: status
+  type: select
+  required: false
+  label:
+    en_US: Status
+  human_description:
+    en_US: active = open markets, closed = resolved or ended
+  llm_description: active = open markets, closed = resolved or ended
+  form: llm
+  default: active
+  options:
+  - value: active
+    label:
+      en_US: active
+  - value: closed
+    label:
+      en_US: closed
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Events to return, 1 to 10
+  llm_description: Events to return, 1 to 10
+  form: llm
+  default: 5
+- name: markets_per_event
+  type: number
+  required: false
+  label:
+    en_US: Markets per event
+  human_description:
+    en_US: Markets shown per event, most likely first, 1 to 20
+  llm_description: Markets shown per event, most likely first, 1 to 20
+  form: llm
+  default: 5
+extra:
+  python:
+    source: tools/search_markets.py

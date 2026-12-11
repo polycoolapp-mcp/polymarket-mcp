@@ -1,0 +1,55 @@
+identity:
+  name: smart_money
+  author: polycool
+  label:
+    en_US: Polymarket smart money
+description:
+  human:
+    en_US: What the most profitable tracked Polymarket traders bought and sold in
+      the last 24 hours. Consensus buys, net buys, net sells, most active and largest
+      trades.
+  llm: Last 24 hours of trades by the most profitable tracked Polymarket traders.
+    Use for 'what is smart money buying on Polymarket'.
+parameters:
+- name: view
+  type: select
+  required: false
+  label:
+    en_US: View
+  human_description:
+    en_US: Which list
+  llm_description: Which list
+  form: llm
+  default: summary
+  options:
+  - value: summary
+    label:
+      en_US: summary
+  - value: consensus
+    label:
+      en_US: consensus
+  - value: net_buys
+    label:
+      en_US: net_buys
+  - value: net_sells
+    label:
+      en_US: net_sells
+  - value: most_active
+    label:
+      en_US: most_active
+  - value: largest
+    label:
+      en_US: largest
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Rows to return, 1 to 12
+  llm_description: Rows to return, 1 to 12
+  form: llm
+  default: 5
+extra:
+  python:
+    source: tools/smart_money.py

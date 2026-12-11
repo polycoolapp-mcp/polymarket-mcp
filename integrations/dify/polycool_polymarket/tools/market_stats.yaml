@@ -1,0 +1,24 @@
+identity:
+  name: market_stats
+  author: polycool
+  label:
+    en_US: Polymarket statistics
+description:
+  human:
+    en_US: Polymarket market-wide statistics. Trading volume (day, 7 days, 30 days,
+      year to date, all time), open interest and fees.
+  llm: Polymarket market-wide volume, open interest and fees.
+parameters:
+- name: monthly
+  type: number
+  required: false
+  label:
+    en_US: Monthly
+  human_description:
+    en_US: Also return this many months of volume history, 0 to 24
+  llm_description: Also return this many months of volume history, 0 to 24
+  form: llm
+  default: 0
+extra:
+  python:
+    source: tools/market_stats.py
