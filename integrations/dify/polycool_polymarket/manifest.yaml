@@ -1,0 +1,31 @@
+version: 0.1.0
+type: plugin
+author: polycool
+name: polycool_polymarket
+label:
+  en_US: Polycool Polymarket Data
+description:
+  en_US: Read-only Polymarket data for Dify apps and agents. Market search and live odds, market detail with price history, daily brief, top traders by category, trader profiles, the profit leaderboard, smart money, whale trades, market statistics and Polymarket vs Kalshi gaps. No API key.
+icon: icon.png
+created_at: "2026-12-08T00:00:00Z"
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/polycool_polymarket.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+privacy: PRIVACY.md
+repo: https://github.com/polycoolapp-mcp/polymarket-mcp
+network:
+  domains:
+    - polycoolapp.com
