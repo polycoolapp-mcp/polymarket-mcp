@@ -1,6 +1,6 @@
 ---
 name: polymarket
-description: Answer questions about Polymarket with live data from the free Polycool API (no key): current odds on any topic, one market's price history, the best Polymarket traders by category, a trader's profit and win rate, smart money flows, whale trades, the PnL leaderboard, platform volume and Polymarket vs Kalshi price gaps. Use when the user asks about Polymarket, prediction market odds, "what are the odds that...", who the top or smartest Polymarket traders are, whale or smart money activity, or wants Polymarket data in a script, sheet or report.
+description: Answer questions about Polymarket with live data from the free Polycool API (no key), covering current odds on any topic, one market's price history, the best Polymarket traders by category, a trader's profit and win rate, smart money flows, whale trades, the PnL leaderboard, platform volume and Polymarket vs Kalshi price gaps. Use when the user asks about Polymarket, prediction market odds or what the odds are that something happens, who the top or smartest Polymarket traders are, whale or smart money activity, or wants Polymarket data in a script, sheet or report.
 ---
 
 # Polymarket data (Polycool API)
