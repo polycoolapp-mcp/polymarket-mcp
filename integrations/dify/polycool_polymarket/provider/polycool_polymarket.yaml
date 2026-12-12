@@ -7,19 +7,22 @@ identity:
     en_US: Read-only Polymarket data. Market search and live odds, market detail with price history, daily brief, top traders by category, trader profiles, leaderboard, smart money, whale trades, market statistics and Polymarket vs Kalshi gaps. No API key.
   icon: icon.png
   tags:
-    - finance
-    - search
+  - finance
+  - search
 tools:
-  - tools/search_markets.yaml
-  - tools/market_detail.yaml
-  - tools/daily_brief.yaml
-  - tools/top_traders.yaml
-  - tools/trader_profile.yaml
-  - tools/leaderboard.yaml
-  - tools/smart_money.yaml
-  - tools/whale_trades.yaml
-  - tools/market_stats.yaml
-  - tools/arbitrage.yaml
+- tools/search_traders.yaml
+- tools/trader_profile.yaml
+- tools/compare_traders.yaml
+- tools/trader_trades.yaml
+- tools/top_traders.yaml
+- tools/leaderboard.yaml
+- tools/smart_money.yaml
+- tools/whale_trades.yaml
+- tools/market_stats.yaml
+- tools/arbitrage.yaml
+- tools/search_markets.yaml
+- tools/market_detail.yaml
+- tools/daily_brief.yaml
 extra:
   python:
     source: provider/polycool_polymarket.py
