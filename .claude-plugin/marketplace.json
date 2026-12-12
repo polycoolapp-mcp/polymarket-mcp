@@ -3,14 +3,14 @@
   "owner": { "name": "Polycool", "url": "https://polycoolapp.com" },
   "metadata": {
     "description": "Polycool plugins for Claude Code: free, read-only Polymarket data.",
-    "version": "0.1.9"
+    "version": "0.1.10"
   },
   "plugins": [
     {
       "name": "polycool-polymarket",
       "source": "./",
       "description": "Polymarket odds, market price history, top traders, smart money, whale trades, leaderboard and Polymarket vs Kalshi gaps. Skill + MCP server, free, no API key.",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "author": { "name": "Polycool", "url": "https://polycoolapp.com" },
       "homepage": "https://polycoolapp.com/polymarket-mcp",
       "repository": "https://github.com/polycoolapp-mcp/polymarket-mcp",
