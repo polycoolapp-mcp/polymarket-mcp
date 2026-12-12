@@ -1,6 +1,6 @@
 {
   "name": "polycool-polymarket",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Free, read-only Polymarket data for Claude Code: market odds and price history, top traders, smart money, whale trades, PnL leaderboard, market stats and Polymarket vs Kalshi gaps. A skill plus the Polycool MCP server. No API key.",
   "author": { "name": "Polycool", "url": "https://polycoolapp.com" },
   "homepage": "https://polycoolapp.com/polymarket-mcp",
