@@ -5,8 +5,11 @@ identity:
     en_US: Polymarket vs Kalshi gaps
 description:
   human:
-    en_US: "The same NBA, NFL and NHL games priced on Polymarket and Kalshi, with the cost of buying both sides and the gap left."
-  llm: "Polymarket vs Kalshi price gaps on NBA, NFL and NHL games. Polymarket taker fee included, Kalshi fee not included. A positive gap is rare and small."
+    en_US: The same NBA, NFL and NHL games priced on Polymarket and Kalshi, with the cost of buying both
+      sides and the gap left.
+  llm: 'polymarket vs kalshi arbitrage scanner: the same nba, nfl and nhl games priced on both, with the
+    cost of buying both sides (polymarket taker fee included, kalshi fee not included) and the gap left.
+    a positive gap is rare and small. refreshed every 3 minutes.'
 parameters:
 - name: league
   type: select
@@ -14,10 +17,9 @@ parameters:
   label:
     en_US: League
   human_description:
-    en_US: Which league
-  llm_description: Which league
+    en_US: all (default), nba, nfl or nhl
+  llm_description: all (default), nba, nfl or nhl
   form: llm
-  default: all
   options:
   - value: all
     label:
@@ -37,10 +39,11 @@ parameters:
   label:
     en_US: Limit
   human_description:
-    en_US: Rows to return, 1 to 30
-  llm_description: Rows to return, 1 to 30
+    en_US: rows to return, 1 to 30 (default 10)
+  llm_description: rows to return, 1 to 30 (default 10)
   form: llm
-  default: 10
+  min: 1
+  max: 30
 extra:
   python:
     source: tools/arbitrage.py

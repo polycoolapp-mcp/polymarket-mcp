@@ -5,8 +5,11 @@ identity:
     en_US: Polymarket daily brief
 description:
   human:
-    en_US: "Polymarket today in one call: volume, open interest, top trader of the day, week, month and all time, smart money consensus and the biggest whale trades."
-  llm: "Polymarket today in one call. Use it for a market recap or a broad question."
+    en_US: Polymarket today in one call. Volume, open interest, top traders, smart money consensus and
+      the biggest whale trades.
+  llm: 'polymarket today in one call: volume and open interest, the number one trader of the day, week,
+    month and all time, what smart money agrees on and the biggest whale trades. use it for a market recap
+    or when the question is broad.'
 parameters: []
 extra:
   python:
