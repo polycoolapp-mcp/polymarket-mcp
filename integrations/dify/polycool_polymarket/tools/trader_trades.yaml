@@ -1,0 +1,47 @@
+identity:
+  name: trader_trades
+  author: polycool
+  label:
+    en_US: Polymarket trader trades
+description:
+  human:
+    en_US: The latest trades of 1 to 10 traders or wallets, newest first. Pass the cursor back to get
+      only the new ones.
+  llm: 'Latest trades of 1 to 10 Polymarket traders or wallets, newest first: side, outcome, price, size,
+    market, and how the price moved in the 24 hours before. Pass the returned cursor as since to get only
+    new trades. For a profile, use trader_profile.'
+parameters:
+- name: traders
+  type: string
+  required: true
+  label:
+    en_US: Traders
+  human_description:
+    en_US: 1 to 10 names, slugs or wallet addresses (comma separated)
+  llm_description: 1 to 10 names, slugs or wallet addresses (comma separated)
+  form: llm
+- name: since
+  type: string
+  required: false
+  label:
+    en_US: Since
+  human_description:
+    en_US: 'only trades after this point: the cursor of the previous answer, a unix time in seconds or
+      an ISO date. default: the last 24 hours'
+  llm_description: 'only trades after this point: the cursor of the previous answer, a unix time in seconds
+    or an ISO date. default: the last 24 hours'
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: trades to return, newest first, 1 to 50 (default 20)
+  llm_description: trades to return, newest first, 1 to 50 (default 20)
+  form: llm
+  min: 1
+  max: 50
+extra:
+  python:
+    source: tools/trader_trades.py

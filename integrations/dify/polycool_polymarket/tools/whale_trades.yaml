@@ -5,9 +5,10 @@ identity:
     en_US: Polymarket whale trades
 description:
   human:
-    en_US: Polymarket trades of $10,000 or more in the last 24 hours, by size, by
-      time, by market or by wallet.
-  llm: Polymarket whale trades ($10,000 or more) in the last 24 hours.
+    en_US: Trades of $10,000 or more in the last 24 hours, by size, time, market or wallet.
+  llm: 'polymarket whale tracker: every trade of $10,000 or more in the last 24 hours. largest = the biggest
+    bets, latest = the most recent whale trades, markets = where whales put the most money, wallets =
+    the biggest whale wallets. refreshed every 30 minutes.'
 parameters:
 - name: view
   type: select
@@ -15,10 +16,9 @@ parameters:
   label:
     en_US: View
   human_description:
-    en_US: Which list
-  llm_description: Which list
+    en_US: largest (default), latest, markets or wallets
+  llm_description: largest (default), latest, markets or wallets
   form: llm
-  default: largest
   options:
   - value: largest
     label:
@@ -38,10 +38,11 @@ parameters:
   label:
     en_US: Limit
   human_description:
-    en_US: Rows to return, 1 to 20
-  llm_description: Rows to return, 1 to 20
+    en_US: rows to return, 1 to 20 (default 10)
+  llm_description: rows to return, 1 to 20 (default 10)
   form: llm
-  default: 10
+  min: 1
+  max: 20
 extra:
   python:
     source: tools/whale_trades.py

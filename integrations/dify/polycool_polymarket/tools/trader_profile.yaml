@@ -5,9 +5,11 @@ identity:
     en_US: Polymarket trader profile
 description:
   human:
-    en_US: Profile of one Polymarket trader by name or wallet address. All-time profit,
-      volume, true win rate, markets won and lost, category rankings and latest trades.
-  llm: Profile of one Polymarket trader. Input a trader name or a wallet address (0x...).
+    en_US: Profit, volume, win rate, markets won and lost, rankings, open positions and latest trades
+      of one trader or wallet.
+  llm: 'Full profile of one Polymarket trader: all-time profit, volume, true win rate, markets won and
+    lost, rankings, open positions and latest trades. Takes a name, nickname, slug or any wallet address
+    (untracked wallets are read live, without win rate).'
 parameters:
 - name: trader
   type: string
@@ -15,8 +17,8 @@ parameters:
   label:
     en_US: Trader
   human_description:
-    en_US: Trader name or wallet address (0x...)
-  llm_description: Trader name or wallet address (0x...)
+    en_US: trader name, slug from search_traders, or wallet address (0x...)
+  llm_description: trader name, slug from search_traders, or wallet address (0x...)
   form: llm
 - name: recent
   type: number
@@ -24,10 +26,11 @@ parameters:
   label:
     en_US: Recent
   human_description:
-    en_US: How many recent trades to include, 0 to 10
-  llm_description: How many recent trades to include, 0 to 10
+    en_US: how many recent trades to include, 0 to 10 (default 10)
+  llm_description: how many recent trades to include, 0 to 10 (default 10)
   form: llm
-  default: 5
+  min: 0
+  max: 10
 extra:
   python:
     source: tools/trader_profile.py
