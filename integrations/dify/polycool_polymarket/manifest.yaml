@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: polycool
 name: polycool_polymarket
@@ -15,7 +15,7 @@ plugins:
   tools:
     - provider/polycool_polymarket.yaml
 meta:
-  version: 0.1.0
+  version: 0.1.1
   arch:
     - amd64
     - arm64

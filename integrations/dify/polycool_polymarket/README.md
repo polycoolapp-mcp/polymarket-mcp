@@ -10,7 +10,10 @@ Read-only Polymarket data for Dify apps, workflows and agents. No account, no AP
 | Polymarket market detail | one event in full from a polymarket.com link or slug: prices, bid, ask, spread, volume, liquidity, end date and price history |
 | Polymarket daily brief | today in one call: volume, open interest, top traders of the day, week, month and all time, smart money consensus, biggest whale trades |
 | Top Polymarket traders | the 10 most profitable traders overall or in one of 26 categories (politics, sports, crypto, esports, tennis, nba...) |
+| Search Polymarket traders | find a trader by name, nickname or wallet, or filter by category, win rate, edge per bet and activity |
 | Polymarket trader profile | profit, volume, win rate, markets won and lost, rankings and latest trades of one trader or wallet |
+| Compare Polymarket traders | 2 to 10 profiles in one call |
+| Polymarket trader trades | the latest trades of 1 to 10 traders or wallets, with a cursor to get only the new ones |
 | Polymarket leaderboard | profit leaderboard for the day, week, month or all time |
 | Polymarket smart money | what the most profitable tracked traders bought and sold in the last 24 hours |
 | Polymarket whale trades | trades of $10,000 or more in the last 24 hours |
@@ -37,6 +40,6 @@ Figures are data, not financial advice. Past performance does not predict result
 
 ## Source and support
 
-Source: https://github.com/polycoolapp-mcp/polymarket-mcp/tree/main/integrations/dify
+Source: https://github.com/polycoolapp-mcp/polymarket-mcp/tree/main/integrations/dify/polycool_polymarket
 Support: ana@polycoolapp.com
 Privacy: see PRIVACY.md and https://polycoolapp.com/privacy
