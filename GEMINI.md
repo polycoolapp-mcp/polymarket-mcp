@@ -2,10 +2,21 @@
 
 The `polymarket` MCP server gives read-only Polymarket data. It places no orders and needs no wallet or API key.
 
-Tools: search_markets (Polymarket markets and current odds by topic), search_traders, get_trader, get_traders, get_top_traders, get_leaderboard, get_smart_money, get_whale_trades, get_polymarket_stats, get_arbitrage, get_brief.
+| The user wants | Tool |
+|---|---|
+| Odds on a topic, what is trending, what ends soon | search_markets (no words = trending) |
+| One market in full, price history, biggest holders | get_market |
+| Today on Polymarket in one call | get_brief |
+| Find or filter traders | search_traders |
+| One trader, or several side by side | get_trader, get_traders |
+| What chosen traders traded lately | get_trader_trades |
+| Best traders of a category, or of a period | get_top_traders, get_leaderboard |
+| What top traders bought, large trades | get_smart_money, get_whale_trades |
+| Market-wide volume, Polymarket vs Kalshi gaps | get_polymarket_stats, get_arbitrage |
 
-- Use search_traders to resolve a name or wallet before get_trader.
-- Every answer is a snapshot with a generated_at timestamp and a source link: cite them.
+- A price of 0.62 means 62%. Give the event title and the end date with it.
+- Judge a trader on edge_per_bet_90d_pct and profit_per_dollar_pct, not only on all-time profit, and say when there are few bets.
+- Every answer is a snapshot with a generated_at timestamp and most have a source link: cite them.
 - Figures are data, not advice.
 
 Docs: https://polycoolapp.com/polymarket-mcp

@@ -1,11 +1,24 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "polycool-polymarket",
-  "version": "0.1.0",
-  "description": "Free, read-only Polymarket data: market odds, top traders, smart money, whale trades, PnL leaderboard and market stats. No API key.",
-  "author": { "name": "Polycool", "url": "https://polycoolapp.com" },
+  "version": "0.1.9",
+  "description": "Free, read-only Polymarket data: live odds and price history, trending markets, biggest holders, top traders ranked by recent edge, smart money, whale trades and Polymarket vs Kalshi gaps. No API key.",
+  "author": {
+    "name": "Polycool",
+    "url": "https://polycoolapp.com"
+  },
   "homepage": "https://polycoolapp.com/polymarket-mcp",
   "repository": "https://github.com/polycoolapp-mcp/polymarket-mcp",
   "license": "MIT",
-  "keywords": ["polymarket", "prediction-markets", "mcp", "smart-money", "top-traders", "whale-trades", "leaderboard"]
+  "keywords": [
+    "polymarket",
+    "prediction-markets",
+    "odds",
+    "kalshi",
+    "mcp",
+    "smart-money",
+    "top-traders",
+    "whale-trades",
+    "leaderboard"
+  ]
 }
