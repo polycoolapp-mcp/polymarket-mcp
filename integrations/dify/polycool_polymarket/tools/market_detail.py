@@ -4,18 +4,10 @@ from typing import Any
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools._client import get
-
-
-def _int(v: Any):
-    try:
-        return None if v in (None, "") else int(float(v))
-    except (TypeError, ValueError):
-        return None
+from tools._client import get, integer, text
 
 
 class MarketDetailTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         p = tool_parameters
-        data = get("/market", market=p.get("market"), history=p.get("history"), limit=_int(p.get("limit")))
-        yield self.create_json_message(data)
+        yield self.create_json_message(get("/market", market=text(p.get("market")), history=text(p.get("history")), limit=integer(p.get("limit"))))

@@ -1,22 +1,13 @@
-import urllib.parse
 from collections.abc import Generator
 from typing import Any
 
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools._client import get
-
-
-def _int(v: Any):
-    try:
-        return None if v in (None, "") else int(float(v))
-    except (TypeError, ValueError):
-        return None
+from tools._client import get, integer
 
 
 class MarketStatsTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         p = tool_parameters
-        data = get("/stats", monthly=_int(p.get("monthly")))
-        yield self.create_json_message(data)
+        yield self.create_json_message(get("/stats", monthly=integer(p.get("monthly"))))

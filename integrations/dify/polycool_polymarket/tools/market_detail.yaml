@@ -5,8 +5,11 @@ identity:
     en_US: Polymarket market detail
 description:
   human:
-    en_US: "One Polymarket event in full: every outcome's price, bid, ask, spread, volume, liquidity, end date and price history."
-  llm: "Read one Polymarket event in full with its price history. Give a polymarket.com link or a slug (search_markets returns slugs)."
+    en_US: One Polymarket event in full from a link or slug. Prices, bid, ask, spread, volume, liquidity,
+      end date and price history.
+  llm: 'One Polymarket event in full from a polymarket.com link or slug: every outcome''s price, bid,
+    ask, volume, liquidity, end date, resolution rules, result once resolved, and price history (1d, 1w,
+    1m or max). Live, cached 60 s.'
 parameters:
 - name: market
   type: string
@@ -14,8 +17,8 @@ parameters:
   label:
     en_US: Market
   human_description:
-    en_US: "A polymarket.com event or market link, or a slug, e.g. fed-decision-in-january"
-  llm_description: "A polymarket.com event or market link, or a slug, e.g. fed-decision-in-january"
+    en_US: a polymarket.com event or market link, or a slug, e.g. fed-decision-in-january
+  llm_description: a polymarket.com event or market link, or a slug, e.g. fed-decision-in-january
   form: llm
 - name: history
   type: select
@@ -23,10 +26,11 @@ parameters:
   label:
     en_US: History
   human_description:
-    en_US: Price history window, 1d hourly, 1w every 4 hours, 1m or max daily, none to skip it
-  llm_description: Price history window, 1d hourly, 1w every 4 hours, 1m or max daily, none to skip it
+    en_US: 'price history window: 1d (hourly), 1w (every 4 hours, default), 1m or max (daily), none to
+      skip it'
+  llm_description: 'price history window: 1d (hourly), 1w (every 4 hours, default), 1m or max (daily),
+    none to skip it'
   form: llm
-  default: 1w
   options:
   - value: 1d
     label:
@@ -49,10 +53,13 @@ parameters:
   label:
     en_US: Limit
   human_description:
-    en_US: Markets listed for a multi-outcome event, 1 to 30
-  llm_description: Markets listed for a multi-outcome event, 1 to 30
+    en_US: markets listed for an event with several outcomes, most likely first, 1 to 30 (default 10);
+      the first 4 get a history
+  llm_description: markets listed for an event with several outcomes, most likely first, 1 to 30 (default
+    10); the first 4 get a history
   form: llm
-  default: 10
+  min: 1
+  max: 30
 extra:
   python:
     source: tools/market_detail.py

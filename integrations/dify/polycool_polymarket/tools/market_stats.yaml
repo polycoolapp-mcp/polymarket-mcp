@@ -5,9 +5,10 @@ identity:
     en_US: Polymarket statistics
 description:
   human:
-    en_US: Polymarket market-wide statistics. Trading volume (day, 7 days, 30 days,
-      year to date, all time), open interest and fees.
-  llm: Polymarket market-wide volume, open interest and fees.
+    en_US: Market-wide trading volume, open interest and fees.
+  llm: 'polymarket market-wide statistics: trading volume (day, 7 days, 30 days, year to date, all time,
+    record day), open interest and fees paid by traders, split international / us. answers how big polymarket
+    is and how much volume it does. daily, from defillama.'
 parameters:
 - name: monthly
   type: number
@@ -15,10 +16,11 @@ parameters:
   label:
     en_US: Monthly
   human_description:
-    en_US: Also return this many months of volume history, 0 to 24
-  llm_description: Also return this many months of volume history, 0 to 24
+    en_US: also return this many months of volume history, 0 to 24 (default 0)
+  llm_description: also return this many months of volume history, 0 to 24 (default 0)
   form: llm
-  default: 0
+  min: 0
+  max: 24
 extra:
   python:
     source: tools/market_stats.py

@@ -1,22 +1,13 @@
-import urllib.parse
 from collections.abc import Generator
 from typing import Any
 
 from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools._client import get
-
-
-def _int(v: Any):
-    try:
-        return None if v in (None, "") else int(float(v))
-    except (TypeError, ValueError):
-        return None
+from tools._client import get, integer, text
 
 
 class LeaderboardTool(Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         p = tool_parameters
-        data = get("/leaderboard", period=p.get("period"), limit=_int(p.get("limit")))
-        yield self.create_json_message(data)
+        yield self.create_json_message(get("/leaderboard", period=text(p.get("period")), limit=integer(p.get("limit"))))
