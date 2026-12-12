@@ -1,6 +1,6 @@
 {
   "name": "polycool-polymarket",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "description": "Free, read-only Polymarket data: live odds and price history, trending markets, biggest holders, top traders ranked by recent edge, smart money, whale trades and Polymarket vs Kalshi gaps. No API key.",
   "author": {
     "name": "Polycool"
