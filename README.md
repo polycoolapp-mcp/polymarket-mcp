@@ -91,7 +91,7 @@ REST: `GET /api/v1/traders`, example: https://polycoolapp.com/api/v1/traders?cat
 
 ### get_trader
 
-one trader, in depth: the full profile of a single polymarket trader or wallet: all-time profit (pnl), volume, true win rate, markets won and lost, best and worst market, rankings per category, open positions and the latest trades. takes a name, a known nickname, a slug or a wallet address. any polymarket wallet works: one outside the ~1,000 tracked top traders is read live (profit, volume, open positions, best closed positions, latest trades; no win rate). for 2 to 10 traders at once, use get_traders instead.
+one trader, in depth: the full profile of a single polymarket trader or wallet: all-time profit (pnl), volume, true win rate, markets won and lost, best and worst market, rankings per category, what the trader is betting on right now (biggest open positions, read live, with entry price, current price and unrealized profit) and the latest trades. takes a name, a known nickname, a slug or a wallet address. any polymarket wallet works: one outside the ~1,000 tracked top traders is read live (profit, volume, open positions, best closed positions, latest trades; no win rate). for 2 to 10 traders at once, use get_traders instead.
 
 REST: `GET /api/v1/traders/{trader}`, example: https://polycoolapp.com/api/v1/traders/theo4
 
@@ -99,6 +99,7 @@ REST: `GET /api/v1/traders/{trader}`, example: https://polycoolapp.com/api/v1/tr
 | --- | --- | --- |
 | trader (required) | string | trader name, slug from search_traders, wallet address (0x...), X handle or a pasted polymarket.com profile link |
 | recent | integer | how many recent trades to include, 0 to 10 (default 10) |
+| positions | integer | how many open bets to include for a tracked trader, biggest first, read live, 0 to 20 (default 5) |
 
 ### get_traders
 
@@ -190,14 +191,14 @@ REST: `GET /api/v1/arbitrage`, example: https://polycoolapp.com/api/v1/arbitrage
 
 ### search_markets
 
-find polymarket markets by topic and read their current odds: give words like "fed rate", "bitcoin 150k", "super bowl" or "election" and get the matching events, each with its markets, the price of every outcome (price 0.62 = 62% implied probability), 24-hour change, volume, liquidity and end date, and for a match its start time and live score. without words, it lists what is trending: the most traded events of the last 24 hours, or with sort ending_soon the ones that end in the next hours, in all of polymarket or one category. open markets by default, status closed for resolved ones. each event has a slug: pass it to get_market for its price history and its biggest holders. read live from polymarket, cached 60 seconds.
+find polymarket markets by topic and read their current odds: give words like "fed rate", "bitcoin 150k", "super bowl" or "election" and get the matching events, each with its markets, the price of every outcome (price 0.62 = 62% implied probability), 24-hour change, volume, liquidity and end date, and for a match its start time and live score. without words, it lists what is trending: the most traded events of the last 24 hours, with sort movers the odds that moved most in 24 hours, with sort ending_soon the events that end in the next hours, in all of polymarket or one category. open markets by default, status closed for resolved ones. each event has a slug: pass it to get_market for its price history and its biggest holders. read live from polymarket, cached 60 seconds.
 
 REST: `GET /api/v1/markets`, example: https://polycoolapp.com/api/v1/markets?q=fed%20rate
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | q | string | topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl, trump. leave empty to list what is trending |
-| sort | string: trending, ending_soon | without q: trending (default) = most traded in the last 24 hours; ending_soon = ends within the next hours (see hours), most traded first |
+| sort | string: trending, movers, ending_soon | without q: trending (default) = most traded in the last 24 hours; movers = biggest price change over 24 hours, up or down (no matches, no market in its last day); ending_soon = ends within the next hours (see hours), most traded first |
 | category | string: politics, elections, geopolitics, sports, esports, soccer, tennis, basketball, nba, nfl, crypto, economy, finance, tech, ai, culture, weather | without q: keep one category |
 | hours | integer | with sort ending_soon: how far ahead, 1 to 168 hours (default 24) |
 | status | string: active, closed | with q: active = open markets (default), closed = resolved or ended |
