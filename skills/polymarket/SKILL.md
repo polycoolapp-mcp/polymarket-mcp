@@ -17,7 +17,8 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 | The user wants | MCP tool | REST |
 |---|---|---|
 | Odds on a topic ("Fed rate", "bitcoin 150k", "Super Bowl") | `search_markets` | `GET /api/v1/markets?q=fed%20rate` |
-| One market in full, price history | `get_market` | `GET /api/v1/market?market=<slug or polymarket.com link>&history=1w` |
+| What is trending, or ending soon | `search_markets` without `q` | `GET /api/v1/markets?sort=ending_soon&category=sports&hours=6` |
+| One market in full, price history, biggest holders | `get_market` | `GET /api/v1/market?market=<slug or polymarket.com link>&history=1w` |
 | Today on Polymarket in one call | `get_brief` | `GET /api/v1/brief` |
 | Best traders in a category | `get_top_traders` | `GET /api/v1/top-traders?category=sports` |
 | Leaderboard of a period | `get_leaderboard` | `GET /api/v1/leaderboard?period=week` |
@@ -32,8 +33,8 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 
 ## Parameters worth knowing
 
-- `markets`: `q` 3 to 100 characters (required), `status` active (default) or closed, `limit` 1 to 10, `markets_per_event` 1 to 20. Each event comes back with its `slug`: pass it to `market` for the detail.
-- `market`: `market` = slug or polymarket.com link, `history` 1d, 1w (default), 1m, max or none.
+- `markets`: `q` 3 to 100 characters; without `q`, `sort` trending (default) or ending_soon, `category` (politics, elections, geopolitics, sports, esports, soccer, tennis, basketball, nba, nfl, crypto, economy, finance, tech, ai, culture, weather) and `hours` 1 to 168. `status` active (default) or closed, `limit` 1 to 10, `markets_per_event` 1 to 20. Each event comes back with its `slug`: pass it to `market` for the detail.
+- `market`: `market` = slug, polymarket.com link or plain words, `history` 1d, 1w (default), 1m, max or none, `holders` 0 to 20 per side (default 5). Holders exist on open markets only and cover the first market: pass one market of the event to get its own.
 - `top-traders` `category`: overall, politics, sports, crypto, crypto-updown, finance, economics, tech, culture, mentions, weather, esports, cs2, lol, dota2, valorant, tennis, soccer, basketball, nfl, nhl, ncaa, ufc, f1, rising, winrate. `scope` active (default: traded in the last 30 days, no market makers or bots) or all_time (raw ranking). `limit` 1 to 10.
 - `traders`: `category` (politics, sports, esports, crypto, economics, finance, tech, culture, mentions, overall), `sort` pnl, volume, win_rate, edge, profit_per_dollar or recent, `min_win_rate`, `min_edge` and `min_profit_per_dollar` (percent), `exclude_flags` (market_maker, bot, high_frequency, low_sample, inactive_30d; comma separated in REST), `active_days`, `limit` 1 to 50. Covers tracked wallets with $250k+ all-time profit; `get_trader` also reads any other wallet live.
 - `trader-trades`: `traders` (1 to 10 names, slugs or wallets), `since` = the `cursor` of the previous answer to get only new trades, `limit` 1 to 50. Once a minute is plenty.
@@ -45,6 +46,8 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 
 - **"What are the odds that X?"**: `markets?q=<2-4 key words>`. Quote the price of the most likely outcome as a percentage (0.62 = 62%), with the event title and its end date. If the match is ambiguous, list the 2-3 closest events instead of guessing.
 - **"How did the odds move?"**: find the slug with `markets`, then `market?market=<slug>&history=1w`. Give start price, end price and the biggest swing.
+- **"Who is betting on this market?"**: `market?market=<slug>&history=none&holders=10`. Name the biggest holders of each side and flag the tracked top traders among them, with their edge.
+- **"What is hot on Polymarket?"**: `markets` without `q`, with `category` if the user named a field.
 - **"Who are the best Polymarket traders in <sport/topic>?"**: `top-traders?category=<category>`. Show rank, name, profit and win rate.
 - **"Is <trader> any good?"**: `traders/<name>`. Profit, volume, win rate, markets won and lost, main category, recent trades. Do not judge on all-time profit alone: it often comes from a few old bets or from market making. Read `edge_per_bet_90d_pct` (average return per bet over 90 days), `bets_90d` and `profit_per_dollar_pct` from `top-traders` or `traders`, and say when the sample is small (under 20 bets).
 - **"Which traders are good right now?"**: `traders?sort=edge&min_edge=5&exclude_flags=market_maker,bot,low_sample,inactive_30d`.
