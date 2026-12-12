@@ -5,17 +5,20 @@ identity:
     en_US: Search Polymarket markets
 description:
   human:
-    en_US: "Find Polymarket markets by topic (fed rate, bitcoin, super bowl, election) with the current odds of every outcome."
-  llm: "Search Polymarket markets by topic words and read current odds. A price of 0.62 means 62% implied probability. Returns each event's slug, usable with market_detail."
+    en_US: Find Polymarket markets by topic (fed rate, bitcoin, super bowl, election) with the current
+      odds of every outcome.
+  llm: 'Find Polymarket markets by topic (e.g. fed rate, bitcoin 150k, super bowl) with current odds:
+    each outcome''s price (0.62 = 62%), 24h change, volume, liquidity, end date. Each event has a slug
+    for market_detail. Live, cached 60 s.'
 parameters:
 - name: q
   type: string
   required: true
   label:
-    en_US: Topic
+    en_US: Search words
   human_description:
-    en_US: "Topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl"
-  llm_description: "Topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl"
+    en_US: topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl, trump
+  llm_description: topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl, trump
   form: llm
 - name: status
   type: select
@@ -23,10 +26,9 @@ parameters:
   label:
     en_US: Status
   human_description:
-    en_US: active = open markets, closed = resolved or ended
-  llm_description: active = open markets, closed = resolved or ended
+    en_US: active = open markets (default), closed = resolved or ended
+  llm_description: active = open markets (default), closed = resolved or ended
   form: llm
-  default: active
   options:
   - value: active
     label:
@@ -40,20 +42,22 @@ parameters:
   label:
     en_US: Limit
   human_description:
-    en_US: Events to return, 1 to 10
-  llm_description: Events to return, 1 to 10
+    en_US: rows to return, 1 to 10 (default 5)
+  llm_description: rows to return, 1 to 10 (default 5)
   form: llm
-  default: 5
+  min: 1
+  max: 10
 - name: markets_per_event
   type: number
   required: false
   label:
     en_US: Markets per event
   human_description:
-    en_US: Markets shown per event, most likely first, 1 to 20
-  llm_description: Markets shown per event, most likely first, 1 to 20
+    en_US: markets shown per event, most likely first, 1 to 20 (default 5)
+  llm_description: markets shown per event, most likely first, 1 to 20 (default 5)
   form: llm
-  default: 5
+  min: 1
+  max: 20
 extra:
   python:
     source: tools/search_markets.py

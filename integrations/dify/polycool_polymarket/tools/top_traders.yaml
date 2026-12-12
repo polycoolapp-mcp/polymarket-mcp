@@ -5,11 +5,11 @@ identity:
     en_US: Top Polymarket traders
 description:
   human:
-    en_US: The 10 most profitable Polymarket traders overall or in one category (politics,
-      sports, crypto, esports, tennis, nba, economics and more), with profit, volume
-      and win rate.
-  llm: Top Polymarket traders by all-time profit in a category. Use for questions
-    like 'best Polymarket politics traders'.
+    en_US: The 10 most profitable traders overall or in one category (politics, sports, crypto, esports,
+      tennis and more), still active by default.
+  llm: 'Top 10 Polymarket traders by all-time profit in one category or sport, plus rising and winrate.
+    Default scope active: traded in the last 30 days, no market makers or bots; all_time is unfiltered.
+    Shows edge per bet over 90 days. For a period, use leaderboard.'
 parameters:
 - name: category
   type: select
@@ -17,10 +17,9 @@ parameters:
   label:
     en_US: Category
   human_description:
-    en_US: Ranking to read
-  llm_description: Ranking to read
+    en_US: ranking to read (default overall)
+  llm_description: ranking to read (default overall)
   form: llm
-  default: overall
   options:
   - value: overall
     label:
@@ -100,16 +99,35 @@ parameters:
   - value: winrate
     label:
       en_US: winrate
+- name: scope
+  type: select
+  required: false
+  label:
+    en_US: Scope
+  human_description:
+    en_US: active (default) = still trading, no market makers or bots; all_time = the all-time top 10
+      as on the polycoolapp.com page
+  llm_description: active (default) = still trading, no market makers or bots; all_time = the all-time
+    top 10 as on the polycoolapp.com page
+  form: llm
+  options:
+  - value: active
+    label:
+      en_US: active
+  - value: all_time
+    label:
+      en_US: all_time
 - name: limit
   type: number
   required: false
   label:
     en_US: Limit
   human_description:
-    en_US: Rows to return, 1 to 10
-  llm_description: Rows to return, 1 to 10
+    en_US: rows to return, 1 to 10 (default 10)
+  llm_description: rows to return, 1 to 10 (default 10)
   form: llm
-  default: 10
+  min: 1
+  max: 10
 extra:
   python:
     source: tools/top_traders.py

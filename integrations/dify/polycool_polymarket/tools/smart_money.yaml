@@ -5,11 +5,10 @@ identity:
     en_US: Polymarket smart money
 description:
   human:
-    en_US: What the most profitable tracked Polymarket traders bought and sold in
-      the last 24 hours. Consensus buys, net buys, net sells, most active and largest
-      trades.
-  llm: Last 24 hours of trades by the most profitable tracked Polymarket traders.
-    Use for 'what is smart money buying on Polymarket'.
+    en_US: What the most profitable tracked traders bought and sold in the last 24 hours.
+  llm: 'What the most profitable tracked Polymarket traders bought and sold in the last 24 hours: consensus
+    (bought by several, at least 2x the other side), contested (bought on both sides), net buys, net sells,
+    most active traders and largest trades.'
 parameters:
 - name: view
   type: select
@@ -17,10 +16,9 @@ parameters:
   label:
     en_US: View
   human_description:
-    en_US: Which list
-  llm_description: Which list
+    en_US: summary (default) = totals plus the top rows of each list; or one full list
+  llm_description: summary (default) = totals plus the top rows of each list; or one full list
   form: llm
-  default: summary
   options:
   - value: summary
     label:
@@ -28,6 +26,9 @@ parameters:
   - value: consensus
     label:
       en_US: consensus
+  - value: contested
+    label:
+      en_US: contested
   - value: net_buys
     label:
       en_US: net_buys
@@ -46,10 +47,11 @@ parameters:
   label:
     en_US: Limit
   human_description:
-    en_US: Rows to return, 1 to 12
-  llm_description: Rows to return, 1 to 12
+    en_US: rows to return, 1 to 12 (default 5)
+  llm_description: rows to return, 1 to 12 (default 5)
   form: llm
-  default: 5
+  min: 1
+  max: 12
 extra:
   python:
     source: tools/smart_money.py

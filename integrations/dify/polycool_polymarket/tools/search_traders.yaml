@@ -1,0 +1,154 @@
+identity:
+  name: search_traders
+  author: polycool
+  label:
+    en_US: Search Polymarket traders
+description:
+  human:
+    en_US: Find a trader by name, nickname or wallet, or filter the tracked traders by category, win rate,
+      edge per bet and activity.
+  llm: Find Polymarket traders by name, nickname or wallet, or filter tracked traders ($250k+ all-time
+    profit) by category, win rate, edge per bet over 90 days, profit per dollar, activity; can leave out
+    market makers and bots. Returns the slug that trader_profile takes.
+parameters:
+- name: q
+  type: string
+  required: false
+  label:
+    en_US: Search words
+  human_description:
+    en_US: part of a trader name, or a wallet address (0x...). leave empty to list.
+  llm_description: part of a trader name, or a wallet address (0x...). leave empty to list.
+  form: llm
+- name: category
+  type: select
+  required: false
+  label:
+    en_US: Category
+  human_description:
+    en_US: keep traders whose main category is this one
+  llm_description: keep traders whose main category is this one
+  form: llm
+  options:
+  - value: politics
+    label:
+      en_US: politics
+  - value: sports
+    label:
+      en_US: sports
+  - value: esports
+    label:
+      en_US: esports
+  - value: crypto
+    label:
+      en_US: crypto
+  - value: economics
+    label:
+      en_US: economics
+  - value: finance
+    label:
+      en_US: finance
+  - value: tech
+    label:
+      en_US: tech
+  - value: culture
+    label:
+      en_US: culture
+  - value: mentions
+    label:
+      en_US: mentions
+  - value: overall
+    label:
+      en_US: overall
+- name: sort
+  type: select
+  required: false
+  label:
+    en_US: Sort
+  human_description:
+    en_US: pnl = all-time profit (default), volume, win_rate, edge = edge score over 90 days (average
+      return per bet, shrunk when bets are few), profit_per_dollar, recent = last trade first
+  llm_description: pnl = all-time profit (default), volume, win_rate, edge = edge score over 90 days (average
+    return per bet, shrunk when bets are few), profit_per_dollar, recent = last trade first
+  form: llm
+  options:
+  - value: pnl
+    label:
+      en_US: pnl
+  - value: volume
+    label:
+      en_US: volume
+  - value: win_rate
+    label:
+      en_US: win_rate
+  - value: edge
+    label:
+      en_US: edge
+  - value: profit_per_dollar
+    label:
+      en_US: profit_per_dollar
+  - value: recent
+    label:
+      en_US: recent
+- name: min_win_rate
+  type: number
+  required: false
+  label:
+    en_US: Min win rate
+  human_description:
+    en_US: minimum true win rate in percent, e.g. 60
+  llm_description: minimum true win rate in percent, e.g. 60
+  form: llm
+- name: min_edge
+  type: number
+  required: false
+  label:
+    en_US: Min edge
+  human_description:
+    en_US: minimum average return per bet over the last 90 days, in percent, e.g. 5
+  llm_description: minimum average return per bet over the last 90 days, in percent, e.g. 5
+  form: llm
+- name: min_profit_per_dollar
+  type: number
+  required: false
+  label:
+    en_US: Min profit per dollar
+  human_description:
+    en_US: minimum all-time profit per dollar traded, in percent, e.g. 2 (market makers are under 2)
+  llm_description: minimum all-time profit per dollar traded, in percent, e.g. 2 (market makers are under
+    2)
+  form: llm
+- name: exclude_flags
+  type: string
+  required: false
+  label:
+    en_US: Exclude flags
+  human_description:
+    en_US: 'leave out traders with any of these flags: market_maker, bot, high_frequency, low_sample (under
+      20 bets in 90 days), inactive_30d (comma separated)'
+  llm_description: 'leave out traders with any of these flags: market_maker, bot, high_frequency, low_sample
+    (under 20 bets in 90 days), inactive_30d (comma separated)'
+  form: llm
+- name: active_days
+  type: number
+  required: false
+  label:
+    en_US: Active days
+  human_description:
+    en_US: keep traders whose last trade is within this many days
+  llm_description: keep traders whose last trade is within this many days
+  form: llm
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: rows to return, 1 to 50 (default 10)
+  llm_description: rows to return, 1 to 50 (default 10)
+  form: llm
+  min: 1
+  max: 50
+extra:
+  python:
+    source: tools/search_traders.py
