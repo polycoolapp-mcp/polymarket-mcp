@@ -17,6 +17,7 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 | The user wants | MCP tool | REST |
 |---|---|---|
 | Odds on a topic ("Fed rate", "bitcoin 150k", "Super Bowl") | `search_markets` | `GET /api/v1/markets?q=fed%20rate` |
+| Which odds moved most in 24 hours | `search_markets` with `sort` movers | `GET /api/v1/markets?sort=movers&category=politics` |
 | What is trending, or ending soon | `search_markets` without `q` | `GET /api/v1/markets?sort=ending_soon&category=sports&hours=6` |
 | One market in full, price history, biggest holders | `get_market` | `GET /api/v1/market?market=<slug or polymarket.com link>&history=1w` |
 | Today on Polymarket in one call | `get_brief` | `GET /api/v1/brief` |
@@ -33,7 +34,7 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 
 ## Parameters worth knowing
 
-- `markets`: `q` 3 to 100 characters; without `q`, `sort` trending (default) or ending_soon, `category` (politics, elections, geopolitics, sports, esports, soccer, tennis, basketball, nba, nfl, crypto, economy, finance, tech, ai, culture, weather) and `hours` 1 to 168. `status` active (default) or closed, `limit` 1 to 10, `markets_per_event` 1 to 20. Each event comes back with its `slug`: pass it to `market` for the detail.
+- `markets`: `q` 3 to 100 characters; without `q`, `sort` trending (default), movers (biggest 24-hour price change) or ending_soon, `category` (politics, elections, geopolitics, sports, esports, soccer, tennis, basketball, nba, nfl, crypto, economy, finance, tech, ai, culture, weather) and `hours` 1 to 168. `status` active (default) or closed, `limit` 1 to 10, `markets_per_event` 1 to 20. Each event comes back with its `slug`: pass it to `market` for the detail.
 - `market`: `market` = slug, polymarket.com link or plain words, `history` 1d, 1w (default), 1m, max or none, `holders` 0 to 20 per side (default 5). Holders exist on open markets only and cover the first market: pass one market of the event to get its own.
 - `top-traders` `category`: overall, politics, sports, crypto, crypto-updown, finance, economics, tech, culture, mentions, weather, esports, cs2, lol, dota2, valorant, tennis, soccer, basketball, nfl, nhl, ncaa, ufc, f1, rising, winrate. `scope` active (default: traded in the last 30 days, no market makers or bots) or all_time (raw ranking). `limit` 1 to 10.
 - `traders`: `category` (politics, sports, esports, crypto, economics, finance, tech, culture, mentions, overall), `sort` pnl, volume, win_rate, edge, profit_per_dollar or recent, `min_win_rate`, `min_edge` and `min_profit_per_dollar` (percent), `exclude_flags` (market_maker, bot, high_frequency, low_sample, inactive_30d; comma separated in REST), `active_days`, `limit` 1 to 50. Covers tracked wallets with $250k+ all-time profit; `get_trader` also reads any other wallet live.
