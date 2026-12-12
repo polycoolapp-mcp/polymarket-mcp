@@ -40,7 +40,7 @@ claude.ai: [this link](https://claude.ai/customize/connectors?modal=add-custom-c
 
 ChatGPT: add a custom connector with the URL https://polycoolapp.com/mcp (no authentication).
 
-Codex: `codex mcp add polycool --url https://polycoolapp.com/mcp` · Gemini CLI: `gemini mcp add --transport http polycool https://polycoolapp.com/mcp`
+Codex: `codex mcp add polycool --url https://polycoolapp.com/mcp` · OpenCode: `opencode mcp add polycool --global --url https://polycoolapp.com/mcp` · Gemini CLI: `gemini mcp add --transport http polycool https://polycoolapp.com/mcp`
 
 ## Claude skill and Claude Code plugin
 
@@ -61,6 +61,10 @@ npx skills add polycoolapp-mcp/polymarket-mcp
 
 claude.ai: download [polymarket-skill.zip](polymarket-skill.zip), then Settings > Capabilities > Skills > Upload skill. Add the connector above too, so the skill can reach the data.
 
+## Google Sheets
+
+[Three formulas](examples/google-sheets) to read odds, top traders and whale trades in a sheet, for example `=POLYMARKET_ODDS("fed rate", 3)`. No key, no add-on.
+
 ## On Glama
 
 The [Glama listing](https://glama.ai/mcp/connectors/com.polycoolapp/polymarket) shows every tool of the server and its quality score.
@@ -69,7 +73,7 @@ The [Glama listing](https://glama.ai/mcp/connectors/com.polycoolapp/polymarket) 
 
 ### search_traders
 
-look up polymarket traders by name or wallet address, or filter the tracked traders yourself (main category, minimum win rate, sort by profit, volume, win rate or last trade, still active). covers the tracked polymarket wallets with $250,000 or more all-time profit. use it first to get the slug that get_trader takes. for a ready-made top 10, use get_top_traders (one category) or get_leaderboard (one period: today, week, month).
+find a trader: look up polymarket traders by name, nickname (e.g. domer, the french whale) or wallet address, or filter the tracked traders yourself (main category, minimum win rate, minimum edge per bet over 90 days, minimum profit per dollar traded, leave out market makers and bots, still active; sort by profit, volume, win rate, edge or last trade). covers the tracked polymarket wallets with $250,000 or more all-time profit. use it first to get the slug that get_trader takes. for a ready-made top 10, use get_top_traders (one category) or get_leaderboard (one period: today, week, month).
 
 REST: `GET /api/v1/traders`, example: https://polycoolapp.com/api/v1/traders?category=sports&sort=win_rate&limit=5
 
@@ -77,14 +81,17 @@ REST: `GET /api/v1/traders`, example: https://polycoolapp.com/api/v1/traders?cat
 | --- | --- | --- |
 | q | string | part of a trader name, or a wallet address (0x...). leave empty to list. |
 | category | string: politics, sports, esports, crypto, economics, finance, tech, culture, mentions, overall | keep traders whose main category is this one |
-| sort | string: pnl, volume, win_rate, recent | pnl = all-time profit (default), volume, win_rate, recent = last trade first |
+| sort | string: pnl, volume, win_rate, edge, profit_per_dollar, recent | pnl = all-time profit (default), volume, win_rate, edge = edge score over 90 days (average return per bet, shrunk when bets are few), profit_per_dollar, recent = last trade first |
 | min_win_rate | number | minimum true win rate in percent, e.g. 60 |
+| min_edge | number | minimum average return per bet over the last 90 days, in percent, e.g. 5 |
+| min_profit_per_dollar | number | minimum all-time profit per dollar traded, in percent, e.g. 2 (market makers are under 2) |
+| exclude_flags | array | leave out traders with any of these flags: market_maker, bot, high_frequency, low_sample (under 20 bets in 90 days), inactive_30d |
 | active_days | integer | keep traders whose last trade is within this many days |
 | limit | integer | rows to return, 1 to 50 (default 10) |
 
 ### get_trader
 
-full profile of one polymarket trader or wallet, in depth: all-time profit (pnl), volume, true win rate, markets won and lost, best and worst market, rankings per category, open positions and the latest trades. takes a name, a slug or a wallet address. to compare several traders side by side, use get_traders.
+one trader, in depth: the full profile of a single polymarket trader or wallet: all-time profit (pnl), volume, true win rate, markets won and lost, best and worst market, rankings per category, open positions and the latest trades. takes a name, a known nickname, a slug or a wallet address. any polymarket wallet works: one outside the ~1,000 tracked top traders is read live (profit, volume, open positions, best closed positions, latest trades; no win rate). for 2 to 10 traders at once, use get_traders instead.
 
 REST: `GET /api/v1/traders/{trader}`, example: https://polycoolapp.com/api/v1/traders/theo4
 
@@ -95,7 +102,7 @@ REST: `GET /api/v1/traders/{trader}`, example: https://polycoolapp.com/api/v1/tr
 
 ### get_traders
 
-compare 2 to 10 polymarket traders side by side in one call: profit, true win rate, rankings, last trades. takes names, slugs or wallet addresses. for one trader in depth (open positions, best and worst market), use get_trader.
+several traders at once: the profiles of 2 to 10 polymarket traders in one call, to compare them side by side (profit, true win rate, rankings, the 3 latest trades each). takes names, slugs or wallet addresses (up to 3 untracked wallets are read live per call). for a single trader with their 10 latest trades, use get_trader instead.
 
 REST: `GET /api/v1/traders/batch`, example: https://polycoolapp.com/api/v1/traders/batch?traders=theo4,swisstony
 
@@ -103,20 +110,33 @@ REST: `GET /api/v1/traders/batch`, example: https://polycoolapp.com/api/v1/trade
 | --- | --- | --- |
 | traders (required) | array | up to 10 names, slugs or wallet addresses |
 
+### get_trader_trades
+
+follow traders live: the latest trades of 1 to 10 polymarket traders or wallets in one call, newest first: side, outcome, price, shares and dollars, market, for sports the kickoff time and whether the bet was placed in play, and price_move_24h_c (how that outcome's price moved in the 24 hours before the trade, in cents: buying after a drop or after a rise). pass the cursor of the previous answer as since to get only the new trades; polling once a minute is plenty. takes names, slugs or any wallet address. for a trader's profile and stats, use get_trader.
+
+REST: `GET /api/v1/trader-trades`, example: https://polycoolapp.com/api/v1/trader-trades?traders=primm,balthazar&limit=5
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| traders (required) | array | 1 to 10 names, slugs or wallet addresses |
+| since | string | only trades after this point: the cursor of the previous answer, a unix time in seconds or an ISO date. default: the last 24 hours |
+| limit | integer | trades to return, newest first, 1 to 50 (default 20) |
+
 ### get_top_traders
 
-ranking by category: the top 10 most profitable polymarket traders of one category or sport, all-time profit: overall, politics, sports, crypto, crypto-updown (5 and 15 minute markets), finance, economics, tech, culture, mentions, weather, esports (cs2, lol, dota2, valorant), tennis, soccer, basketball, nfl, nhl, ncaa, ufc, f1, plus rising (best last 30 days) and winrate (highest true win rate). answers who are the best polymarket traders or wallets to follow in a field. for the best traders of today, this week or this month across all markets, use get_leaderboard.
+ranking by category: the top 10 most profitable polymarket traders of one category or sport, counted since they started (not a time period). by default only traders still active: a trade in the last 30 days, 2%+ profit per dollar traded, no market makers or bots; scope all_time gives the all-time top 10 unfiltered (many of those stopped trading). each row has the edge per bet over the last 90 days. categories: overall, politics, sports, crypto, crypto-updown (5 and 15 minute markets), finance, economics, tech, culture, mentions, weather, esports (cs2, lol, dota2, valorant), tennis, soccer, basketball, nfl, nhl, ncaa, ufc, f1, plus rising (best last 30 days) and winrate (highest true win rate). answers who are the best polymarket traders or wallets to follow in a field. for the best traders of today, this week or this month, use get_leaderboard instead.
 
 REST: `GET /api/v1/top-traders`, example: https://polycoolapp.com/api/v1/top-traders?category=politics
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | category | string: overall, politics, sports, crypto, crypto-updown, finance, economics, tech, culture, mentions, weather, esports, cs2, lol, dota2, valorant, tennis, soccer, basketball, nfl, nhl, ncaa, ufc, f1, rising, winrate | ranking to read (default overall) |
+| scope | string: active, all_time | active (default) = still trading, no market makers or bots; all_time = the all-time top 10 as on the polycoolapp.com page |
 | limit | integer | rows to return, 1 to 10 (default 10) |
 
 ### get_leaderboard
 
-ranking by period: the polymarket leaderboard of the top 10 traders by profit today, this week, this month or all time, all markets together, plus the volume leader of the period and the number one trader of each category. refreshed hourly. for a ranking inside one category or sport, use get_top_traders.
+ranking by time period, all categories together: the polymarket leaderboard of the top 10 traders by profit made today, this week, this month or all time, plus the volume leader of the period and the number one trader of each category. refreshed hourly. for a ranking inside one category or sport (politics, nba, tennis...), use get_top_traders instead.
 
 REST: `GET /api/v1/leaderboard`, example: https://polycoolapp.com/api/v1/leaderboard?period=week
 
@@ -127,18 +147,18 @@ REST: `GET /api/v1/leaderboard`, example: https://polycoolapp.com/api/v1/leaderb
 
 ### get_smart_money
 
-what polymarket smart money is buying and selling: the last 24 hours of trades by the most profitable tracked wallets. consensus = markets several top traders bought together, net_buys and net_sells = where the most money went in or out, most_active traders and their largest single trades. refreshed hourly.
+what polymarket smart money is buying and selling: the last 24 hours of trades by the most profitable tracked wallets. consensus = markets several top traders bought together (at least twice as many buyers as the other side), contested = markets where top traders bought both sides, net_buys and net_sells = where the most money went in or out, most_active traders and their largest single trades (with price_move_24h_c, the price move over the 24 hours before the trade). refreshed hourly.
 
 REST: `GET /api/v1/smart-money`, example: https://polycoolapp.com/api/v1/smart-money
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| view | string: summary, consensus, net_buys, net_sells, most_active, largest | summary (default) = totals plus the top rows of each list; or one full list |
+| view | string: summary, consensus, contested, net_buys, net_sells, most_active, largest | summary (default) = totals plus the top rows of each list; or one full list |
 | limit | integer | rows to return, 1 to 12 (default 5) |
 
 ### get_whale_trades
 
-polymarket whale tracker: every trade of $10,000 or more in the last 24 hours. largest = the biggest bets, latest = the most recent whale trades, markets = where whales put the most money, wallets = the biggest whale wallets. refreshed every 30 minutes.
+polymarket whale tracker: every trade of $10,000 or more in the last 24 hours. largest = the biggest bets, latest = the most recent whale trades (each with price_move_24h_c, the outcome's price move over the 24 hours before the trade), markets = where whales put the most money, wallets = the biggest whale wallets. refreshed every 30 minutes.
 
 REST: `GET /api/v1/whale-trades`, example: https://polycoolapp.com/api/v1/whale-trades?view=latest
 
@@ -170,7 +190,7 @@ REST: `GET /api/v1/arbitrage`, example: https://polycoolapp.com/api/v1/arbitrage
 
 ### search_markets
 
-find polymarket markets by topic and read their current odds: give words like "fed rate", "bitcoin 150k", "super bowl" or "election" and get the matching events, each with its markets, the price of every outcome (price 0.62 = 62% implied probability), 24-hour change, volume, liquidity and end date. most traded events first; open markets by default, status closed for resolved ones. read live from polymarket's public search, cached 60 seconds.
+find polymarket markets by topic and read their current odds: give words like "fed rate", "bitcoin 150k", "super bowl" or "election" and get the matching events, each with its markets, the price of every outcome (price 0.62 = 62% implied probability), 24-hour change, volume, liquidity and end date. most traded events first; open markets by default, status closed for resolved ones. each event has a slug: pass it to get_market for its price history. read live from polymarket's public search, cached 60 seconds.
 
 REST: `GET /api/v1/markets`, example: https://polycoolapp.com/api/v1/markets?q=fed%20rate
 
@@ -181,15 +201,42 @@ REST: `GET /api/v1/markets`, example: https://polycoolapp.com/api/v1/markets?q=f
 | limit | integer | rows to return, 1 to 10 (default 5) |
 | markets_per_event | integer | markets shown per event, most likely first, 1 to 20 (default 5) |
 
+### get_market
+
+read one polymarket event in full with its price history: give a polymarket.com link or a slug (search_markets returns each event's slug). returns every outcome's price (0.62 = 62% implied probability), bid, ask and spread, volume, liquidity, end date and resolution rules, the result once resolved, and the price history of the most likely outcomes (history 1d hourly, 1w every 4 hours, 1m or max daily) with start, end, high, low and change. read live from polymarket, cached 60 seconds.
+
+REST: `GET /api/v1/market`, example: https://polycoolapp.com/api/v1/market?market=russia-x-ukraine-ceasefire-agreement-by&history=1w
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| market (required) | string | a polymarket.com event or market link, or a slug, e.g. fed-decision-in-january |
+| history | string: 1d, 1w, 1m, max, none | price history window: 1d (hourly), 1w (every 4 hours, default), 1m or max (daily), none to skip it |
+| limit | integer | markets listed for an event with several outcomes, most likely first, 1 to 30 (default 10); the first 4 get a history |
+
 ### get_brief
 
 polymarket today in one call: volume and open interest, the number one trader of the day, week, month and all time, what smart money agrees on and the biggest whale trades. use it for a market recap or when the question is broad.
 
 REST: `GET /api/v1/brief`, example: https://polycoolapp.com/api/v1/brief
 
+## Prompts
+
+Ready-made prompts (MCP prompts/list), for clients that show them as shortcuts:
+
+- market_odds: the current odds of the polymarket markets on one topic (topic, required)
+- market_moves: how the odds of one polymarket event moved over a day, a week or a month (topic, required; window)
+- find_trader_to_follow: the best polymarket traders in a category, compared (category)
+- check_trader: profit, win rate, rankings and latest trades of one trader or wallet (trader, required)
+- smart_money_recap: the last 24 hours of the most profitable wallets
+- polymarket_recap: volume, leaders, smart money and whales in one summary
+
 ## Limits and terms
 
 Fair use: 120 requests per minute per caller. A 429 answer carries retry-after. Data is public Polymarket data, provided as is, not financial advice. Reuse with attribution: Polymarket data by Polycool, with a link to https://polycoolapp.com.
+
+## Support and privacy
+
+Support and security reports: ana@polycoolapp.com. The server needs no account. It receives only the arguments a client sends with a tool call and does not read or store conversation content. The caller IP address and client name are used for the rate limit and for aggregate usage counts (tool name and client name, in 5 minute totals). Privacy policy: https://polycoolapp.com/privacy
 
 ## FAQ
 
@@ -199,9 +246,11 @@ Fair use: 120 requests per minute per caller. A 429 answer carries retry-after. 
 
 **Where does the data come from?** From Polymarket's public APIs (Data API v2, Gamma, CLOB), DefiLlama for market-wide volume, and Kalshi's public API for the price gap scanner. Polycool computes the rankings and the true win rate from that public data.
 
-**How fresh is the data?** Answers are snapshots with a generated_at timestamp. Rankings and trader profiles refresh daily, smart money and the leaderboard hourly, whale trades every 30 minutes, the Polymarket vs Kalshi scanner every 3 minutes.
+**How fresh is the data?** Market odds and price history (search_markets, get_market) and wallets outside the tracked set are read live from Polymarket, cached 60 seconds. The rest are snapshots with a generated_at timestamp: rankings and tracked trader profiles refresh daily, smart money and the leaderboard hourly, whale trades every 30 minutes, the Polymarket vs Kalshi scanner every 3 minutes.
 
-**Which traders are covered?** The tracked set is the Polymarket wallets with $250,000 or more all-time profit across the category leaderboards. Any other wallet can be checked on the free wallet checker page.
+**What is the edge per bet?** The average return per bet of a trader over the last 90 days: profit divided by cost for each position, each capped between -100% and +300%, then averaged. The edge score shrinks it toward zero when the trader has few bets. In Polycool's copy-trading research it was the only ranking that predicted the next month, while all-time profit picked luck and market makers. Profiles also give the profit per dollar traded and flags for market makers, bots and inactive traders.
+
+**Which traders are covered?** Any Polymarket wallet. The tracked set (about 1,000 wallets with $250,000 or more all-time profit across the category leaderboards) gets full profiles with the true win rate and the rankings. Any other wallet or address is read live by get_trader: profit, volume, open positions, best closed positions and latest trades, without the win rate.
 
 **Can I use the data in my own app or article?** Yes, with attribution: credit Polymarket data by Polycool and link to polycoolapp.com.
 
