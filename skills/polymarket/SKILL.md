@@ -20,6 +20,7 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 | Which odds moved most in 24 hours | `search_markets` with `sort` movers | `GET /api/v1/markets?sort=movers&category=politics` |
 | What is trending, or ending soon | `search_markets` without `q` | `GET /api/v1/markets?sort=ending_soon&category=sports&hours=6` |
 | One market in full, price history, biggest holders | `get_market` | `GET /api/v1/market?market=<slug or polymarket.com link>&history=1w` |
+| Who holds a market, and who is buying it now | `get_market` (holders, trades of $500 or more, money flow) | `GET /api/v1/market?market=<slug>&history=none&trades=10` |
 | Today on Polymarket in one call | `get_brief` | `GET /api/v1/brief` |
 | Best traders in a category | `get_top_traders` | `GET /api/v1/top-traders?category=sports` |
 | Leaderboard of a period | `get_leaderboard` | `GET /api/v1/leaderboard?period=week` |
