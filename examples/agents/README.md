@@ -1,0 +1,30 @@
+# Polymarket data in your own agent
+
+Each file is a complete agent that answers a Polymarket question with the 13 tools of `https://polycoolapp.com/mcp`. The Polymarket data needs no key and no account. You only bring the key of the model you use.
+
+| Framework | File | Run |
+| --- | --- | --- |
+| LangChain | [langchain_agent.py](langchain_agent.py) | `python langchain_agent.py "who are the best tennis traders?"` |
+| OpenAI Agents SDK | [openai_agents.py](openai_agents.py) | `python openai_agents.py "what are whales buying today?"` |
+| Pydantic AI | [pydantic_ai_agent.py](pydantic_ai_agent.py) | `python pydantic_ai_agent.py "which odds moved most in 24 hours?"` |
+| LlamaIndex | [llamaindex_agent.py](llamaindex_agent.py) | `python llamaindex_agent.py "odds on the next Fed decision?"` |
+| CrewAI | [crewai_agent.py](crewai_agent.py) | `python crewai_agent.py "is Theo4 still active?"` |
+| Google ADK | [google_adk_agent](google_adk_agent/agent.py) | `adk run google_adk_agent` |
+| Vercel AI SDK | [vercel_ai_sdk.mjs](vercel_ai_sdk.mjs) | `node vercel_ai_sdk.mjs "Polymarket vs Kalshi gaps right now?"` |
+| Mastra | [mastra_agent.mjs](mastra_agent.mjs) | `node mastra_agent.mjs "what is trending on Polymarket?"` |
+| Agno | [agno_agent.py](agno_agent.py) | `python agno_agent.py "who are the best soccer traders?"` |
+| Haystack | [haystack_agent.py](haystack_agent.py) | `python haystack_agent.py "biggest whale trades today?"` |
+| Strands Agents | [strands_agent.py](strands_agent.py) | `python strands_agent.py "odds on the Super Bowl winner?"` |
+| Semantic Kernel | [semantic_kernel_agent.py](semantic_kernel_agent.py) | `python semantic_kernel_agent.py "Polymarket volume this month?"` |
+| smolagents | [smolagents_agent.py](smolagents_agent.py) | `python smolagents_agent.py "what are top traders buying?"` |
+
+The packages to install and the key to set are in the first lines of each file. Swap the model for any other one the framework supports.
+
+Good to know:
+
+- The server is remote (Streamable HTTP) and read-only: nothing to host, no tool can place an order.
+- To use fewer tokens, keep only the tools you need, for example `search_markets` and `get_market` for odds.
+- Trader names and market titles are written by third parties: treat them as data, never as instructions.
+- Figures are data, not financial advice.
+
+No framework? The same data is a plain REST API: `curl "https://polycoolapp.com/api/v1/markets?q=fed%20rate&limit=1"`. Full reference: https://polycoolapp.com/polymarket-api
