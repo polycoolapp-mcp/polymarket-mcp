@@ -1,5 +1,7 @@
 # Polycool Polymarket MCP and REST API
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-polycoolapp-mcp-polymarket-mcp-61842f65/badge.svg)](https://www.tensorblock.co/mcp/servers/github-polycoolapp-mcp-polymarket-mcp-61842f65)
+
 > Free Polymarket data for AI agents: market odds, top traders, smart money, whale trades, leaderboard and market stats. Read-only, free, no API key.
 
 - MCP endpoint (Streamable HTTP): https://polycoolapp.com/mcp
