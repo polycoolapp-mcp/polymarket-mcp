@@ -212,9 +212,9 @@ REST: `GET /api/v1/markets`, example: https://polycoolapp.com/api/v1/markets?q=f
 
 ### get_market
 
-read one polymarket event in full with its price history: give a polymarket.com link or a slug from search_markets. returns every outcome's price (0.62 = 62% implied probability), bid, ask and spread, volume, liquidity, end date and resolution rules, the result once resolved, and the price history of the most likely outcomes. also says who holds it: the biggest holders of each side (yes and no), with the tracked top traders among them, their all-time profit and edge, and who is buying now: its latest trades of $500 or more and which side the money went to over 24 hours and 7 days. and its order book: what buying or selling $100, $1,000, $10,000 (or size_usd) really costs, average price and slippage. read live from polymarket.
+read one polymarket event in full with its price history: give a polymarket.com link or a slug from search_markets. returns every outcome's price (0.62 = 62% implied probability), bid, ask and spread, volume, liquidity, end date and resolution rules, the result once resolved, and the price history of the most likely outcomes. also says who holds it: the biggest holders of each side (yes and no), with the tracked top traders among them, their all-time profit and edge, and who is buying now: its latest trades of $500 or more and which side the money went to over 24 hours and 7 days. and its order book: what buying or selling $100, $1,000, $10,000 (or size_usd) really costs, average price and slippage. with at (a past date or 7d): every market's price then and its change since. read live from polymarket.
 
-REST: `GET /api/v1/market`, example: https://polycoolapp.com/api/v1/market?market=next-french-presidential-election&history=1w
+REST: `GET /api/v1/market`, example: https://polycoolapp.com/api/v1/market?market=fed-decision-in-january-20260729233815502&history=1w
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -225,6 +225,7 @@ REST: `GET /api/v1/market`, example: https://polycoolapp.com/api/v1/market?marke
 | trades | integer | latest big trades ($500 or more) listed for the first market, 0 to 20 (default 5, 0 to skip) |
 | depth | boolean | order book of the first market (default true; false on the REST API unless asked): what buying or selling $100, $1,000 and $10,000 really costs (average price, slippage in cents) and the money near the best price |
 | size_usd | number | also price a buy and a sale of this many dollars in the order book |
+| at | string | a past date (2024-10-01), time (2024-10-01T18:00Z) or delay (7d, 12h, 3w): adds each listed market's price at that moment and its change since, in one call |
 
 ### get_brief
 
