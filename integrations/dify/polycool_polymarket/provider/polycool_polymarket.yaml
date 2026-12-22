@@ -17,6 +17,7 @@ tools:
 - tools/top_traders.yaml
 - tools/leaderboard.yaml
 - tools/smart_money.yaml
+- tools/alerts.yaml
 - tools/whale_trades.yaml
 - tools/market_stats.yaml
 - tools/arbitrage.yaml
