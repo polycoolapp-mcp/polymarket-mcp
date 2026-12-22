@@ -5,7 +5,7 @@ import urllib.request
 from typing import Any
 
 BASE = "https://polycoolapp.com/api/v1"
-UA = "polycool-dify-plugin/0.1.1"
+UA = "polycool-dify-plugin/0.1.2"
 
 
 def get(path: str, **params: Any) -> dict:

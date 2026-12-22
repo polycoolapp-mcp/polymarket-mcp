@@ -7,9 +7,9 @@ description:
   human:
     en_US: One Polymarket event in full from a link or slug. Prices, bid, ask, spread, volume, liquidity,
       end date and price history.
-  llm: 'One Polymarket event in full from a polymarket.com link or slug: every outcome''s price, bid,
-    ask, volume, liquidity, end date, resolution rules, result once resolved, and price history (1d, 1w,
-    1m or max). Live, cached 60 s.'
+  llm: 'One Polymarket event in full from a link, slug or plain words: every outcome''s price, bid, ask,
+    volume, end date, resolution rules, result once resolved, price history (1d, 1w, 1m, max) and the
+    biggest holders of each side, with the top traders among them. Cached 60 s.'
 parameters:
 - name: market
   type: string
@@ -17,8 +17,12 @@ parameters:
   label:
     en_US: Market
   human_description:
-    en_US: a polymarket.com event or market link, or a slug, e.g. fed-decision-in-january
-  llm_description: a polymarket.com event or market link, or a slug, e.g. fed-decision-in-january
+    en_US: 'a polymarket.com link, a slug (fed-decision-in-january), a market''s condition id (0x...),
+      outcome token id, or market or event number. plain words work too: the most traded matching event
+      is taken'
+  llm_description: 'a polymarket.com link, a slug (fed-decision-in-january), a market''s condition id
+    (0x...), outcome token id, or market or event number. plain words work too: the most traded matching
+    event is taken'
   form: llm
 - name: history
   type: select
@@ -26,12 +30,18 @@ parameters:
   label:
     en_US: History
   human_description:
-    en_US: 'price history window: 1d (hourly), 1w (every 4 hours, default), 1m or max (daily), none to
-      skip it'
-  llm_description: 'price history window: 1d (hourly), 1w (every 4 hours, default), 1m or max (daily),
-    none to skip it'
+    en_US: 'price history window: 1h (every minute), 6h (every 5 minutes), 1d (hourly), 1w (every 4 hours,
+      default), 1m or max (daily), none to skip it'
+  llm_description: 'price history window: 1h (every minute), 6h (every 5 minutes), 1d (hourly), 1w (every
+    4 hours, default), 1m or max (daily), none to skip it'
   form: llm
   options:
+  - value: 1h
+    label:
+      en_US: 1h
+  - value: 6h
+    label:
+      en_US: 6h
   - value: 1d
     label:
       en_US: 1d
@@ -54,12 +64,94 @@ parameters:
     en_US: Limit
   human_description:
     en_US: markets listed for an event with several outcomes, most likely first, 1 to 30 (default 10);
-      the first 4 get a history
+      the first 2 get a full price history, the next 2 a summary
   llm_description: markets listed for an event with several outcomes, most likely first, 1 to 30 (default
-    10); the first 4 get a history
+    10); the first 2 get a full price history, the next 2 a summary
   form: llm
   min: 1
   max: 30
+- name: holders
+  type: number
+  required: false
+  label:
+    en_US: Holders
+  human_description:
+    en_US: biggest holders listed per side of the first market, 0 to 20 (default 5, 0 to skip). link one
+      market of the event to get its holders
+  llm_description: biggest holders listed per side of the first market, 0 to 20 (default 5, 0 to skip).
+    link one market of the event to get its holders
+  form: llm
+  min: 0
+  max: 20
+- name: trades
+  type: number
+  required: false
+  label:
+    en_US: Trades
+  human_description:
+    en_US: latest big trades ($500 or more) listed for the first market, 0 to 20 (default 5, 0 to skip)
+  llm_description: latest big trades ($500 or more) listed for the first market, 0 to 20 (default 5, 0
+    to skip)
+  form: llm
+  min: 0
+  max: 20
+- name: trades_min_usd
+  type: number
+  required: false
+  label:
+    en_US: Trades min usd
+  human_description:
+    en_US: smallest trade listed in trades, in dollars (default 500; 1 for every trade)
+  llm_description: smallest trade listed in trades, in dollars (default 500; 1 for every trade)
+  form: llm
+  min: 1
+  max: 1000000
+- name: kalshi
+  type: string
+  required: false
+  label:
+    en_US: Kalshi
+  human_description:
+    en_US: set the same event on kalshi beside it when one matches, with each outcome's kalshi price and
+      the gap (default true)
+  llm_description: set the same event on kalshi beside it when one matches, with each outcome's kalshi
+    price and the gap (default true)
+  form: llm
+- name: depth
+  type: string
+  required: false
+  label:
+    en_US: Depth
+  human_description:
+    en_US: 'order book of the first market (default true; false on the REST API unless asked): what buying
+      or selling $100, $1,000 and $10,000 really costs (average price, slippage in cents) and the money
+      near the best price'
+  llm_description: 'order book of the first market (default true; false on the REST API unless asked):
+    what buying or selling $100, $1,000 and $10,000 really costs (average price, slippage in cents) and
+    the money near the best price'
+  form: llm
+- name: size_usd
+  type: number
+  required: false
+  label:
+    en_US: Size usd
+  human_description:
+    en_US: also price a buy and a sale of this many dollars in the order book
+  llm_description: also price a buy and a sale of this many dollars in the order book
+  form: llm
+  min: 1
+  max: 1000000
+- name: at
+  type: string
+  required: false
+  label:
+    en_US: At
+  human_description:
+    en_US: 'a past date (2024-10-01), time (2024-10-01T18:00Z) or delay (7d, 12h, 3w): adds each listed
+      market''s price at that moment and its change since, in one call'
+  llm_description: 'a past date (2024-10-01), time (2024-10-01T18:00Z) or delay (7d, 12h, 3w): adds each
+    listed market''s price at that moment and its change since, in one call'
+  form: llm
 extra:
   python:
     source: tools/market_detail.py

@@ -7,27 +7,137 @@ description:
   human:
     en_US: Find Polymarket markets by topic (fed rate, bitcoin, super bowl, election) with the current
       odds of every outcome.
-  llm: 'Find Polymarket markets by topic (e.g. fed rate, bitcoin 150k, super bowl) with current odds:
-    each outcome''s price (0.62 = 62%), 24h change, volume, liquidity, end date. Each event has a slug
-    for market_detail. Live, cached 60 s.'
+  llm: 'Find Polymarket markets by topic (e.g. fed rate, super bowl) with current odds: each outcome''s
+    price (0.62 = 62%), volume, end date, live score for a match. Without words: trending events, or sort
+    ending_soon, in one category. Each event has a slug for market_detail. Cached 60 s.'
 parameters:
 - name: q
   type: string
-  required: true
+  required: false
   label:
     en_US: Search words
   human_description:
-    en_US: topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl, trump
-  llm_description: topic words, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl, trump
+    en_US: topic words in english, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl, trump. leave
+      empty to list what is trending
+  llm_description: topic words in english, 3 to 100 characters, e.g. fed rate, bitcoin, super bowl, trump.
+    leave empty to list what is trending
   form: llm
+- name: sort
+  type: select
+  required: false
+  label:
+    en_US: Sort
+  human_description:
+    en_US: 'without q: trending (default) = most traded in the last 24 hours; movers = biggest price change
+      over 24 hours, up or down (no matches, no market in its last day); ending_soon = ends within the
+      next hours (see hours), most traded first'
+  llm_description: 'without q: trending (default) = most traded in the last 24 hours; movers = biggest
+    price change over 24 hours, up or down (no matches, no market in its last day); ending_soon = ends
+    within the next hours (see hours), most traded first'
+  form: llm
+  options:
+  - value: trending
+    label:
+      en_US: trending
+  - value: movers
+    label:
+      en_US: movers
+  - value: ending_soon
+    label:
+      en_US: ending_soon
+- name: category
+  type: select
+  required: false
+  label:
+    en_US: Category
+  human_description:
+    en_US: 'without q: keep one category'
+  llm_description: 'without q: keep one category'
+  form: llm
+  options:
+  - value: politics
+    label:
+      en_US: politics
+  - value: elections
+    label:
+      en_US: elections
+  - value: geopolitics
+    label:
+      en_US: geopolitics
+  - value: sports
+    label:
+      en_US: sports
+  - value: esports
+    label:
+      en_US: esports
+  - value: soccer
+    label:
+      en_US: soccer
+  - value: tennis
+    label:
+      en_US: tennis
+  - value: basketball
+    label:
+      en_US: basketball
+  - value: nba
+    label:
+      en_US: nba
+  - value: nfl
+    label:
+      en_US: nfl
+  - value: crypto
+    label:
+      en_US: crypto
+  - value: economy
+    label:
+      en_US: economy
+  - value: finance
+    label:
+      en_US: finance
+  - value: tech
+    label:
+      en_US: tech
+  - value: ai
+    label:
+      en_US: ai
+  - value: culture
+    label:
+      en_US: culture
+  - value: weather
+    label:
+      en_US: weather
+- name: hours
+  type: number
+  required: false
+  label:
+    en_US: Hours
+  human_description:
+    en_US: 'with sort ending_soon: how far ahead, 1 to 168 hours (default 24)'
+  llm_description: 'with sort ending_soon: how far ahead, 1 to 168 hours (default 24)'
+  form: llm
+  min: 1
+  max: 168
+- name: among_top
+  type: number
+  required: false
+  label:
+    en_US: Among top
+  human_description:
+    en_US: 'with sort movers: rank the moves among the N most traded open markets of the last 24 hours,
+      games included (e.g. 100)'
+  llm_description: 'with sort movers: rank the moves among the N most traded open markets of the last
+    24 hours, games included (e.g. 100)'
+  form: llm
+  min: 10
+  max: 500
 - name: status
   type: select
   required: false
   label:
     en_US: Status
   human_description:
-    en_US: active = open markets (default), closed = resolved or ended
-  llm_description: active = open markets (default), closed = resolved or ended
+    en_US: 'with q: active = open markets (default), closed = resolved or ended'
+  llm_description: 'with q: active = open markets (default), closed = resolved or ended'
   form: llm
   options:
   - value: active
@@ -53,8 +163,10 @@ parameters:
   label:
     en_US: Markets per event
   human_description:
-    en_US: markets shown per event, most likely first, 1 to 20 (default 5)
-  llm_description: markets shown per event, most likely first, 1 to 20 (default 5)
+    en_US: 'markets shown per event, most likely first (a match: most traded first), 1 to 20 (default
+      5)'
+  llm_description: 'markets shown per event, most likely first (a match: most traded first), 1 to 20 (default
+    5)'
   form: llm
   min: 1
   max: 20

@@ -26,8 +26,10 @@ parameters:
   label:
     en_US: Category
   human_description:
-    en_US: keep traders whose main category is this one
-  llm_description: keep traders whose main category is this one
+    en_US: keep traders whose main category is this one; tennis, soccer, basketball and weather = what
+      they bet on most over the last 90 days
+  llm_description: keep traders whose main category is this one; tennis, soccer, basketball and weather
+    = what they bet on most over the last 90 days
   form: llm
   options:
   - value: politics
@@ -60,6 +62,18 @@ parameters:
   - value: overall
     label:
       en_US: overall
+  - value: tennis
+    label:
+      en_US: tennis
+  - value: soccer
+    label:
+      en_US: soccer
+  - value: basketball
+    label:
+      en_US: basketball
+  - value: weather
+    label:
+      en_US: weather
 - name: sort
   type: select
   required: false
@@ -124,10 +138,9 @@ parameters:
   label:
     en_US: Exclude flags
   human_description:
-    en_US: 'leave out traders with any of these flags: market_maker, bot, high_frequency, low_sample (under
-      20 bets in 90 days), inactive_30d (comma separated)'
-  llm_description: 'leave out traders with any of these flags: market_maker, bot, high_frequency, low_sample
-    (under 20 bets in 90 days), inactive_30d (comma separated)'
+    en_US: leave out traders with any of these flags (low_sample = under 20 bets in 90 days) (comma separated)
+  llm_description: leave out traders with any of these flags (low_sample = under 20 bets in 90 days) (comma
+    separated)
   form: llm
 - name: active_days
   type: number

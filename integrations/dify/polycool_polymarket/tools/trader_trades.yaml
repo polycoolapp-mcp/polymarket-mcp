@@ -17,8 +17,8 @@ parameters:
   label:
     en_US: Traders
   human_description:
-    en_US: 1 to 10 names, slugs or wallet addresses (comma separated)
-  llm_description: 1 to 10 names, slugs or wallet addresses (comma separated)
+    en_US: 1 to 10 names, slugs, wallet addresses or polymarket.com profile links (comma separated)
+  llm_description: 1 to 10 names, slugs, wallet addresses or polymarket.com profile links (comma separated)
   form: llm
 - name: since
   type: string

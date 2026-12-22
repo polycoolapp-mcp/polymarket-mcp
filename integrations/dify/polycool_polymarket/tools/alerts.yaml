@@ -1,0 +1,102 @@
+identity:
+  name: alerts
+  author: polycool
+  label:
+    en_US: Live Polymarket alerts
+description:
+  human:
+    en_US: Every big Polymarket bet since your last call, with tracked top traders flagged, and the markets
+      whose price jumps.
+  llm: 'Live Polymarket alerts: every big bet (default $10k+) since your last call, newest first, with
+    tracked top traders flagged; kind moves or all adds the most traded markets whose price moved 10 cents
+    or more in the last hour. Pass back the cursor as since.'
+parameters:
+- name: since
+  type: string
+  required: false
+  label:
+    en_US: Since
+  human_description:
+    en_US: 'the cursor of the previous answer, or a delay (1h, 90m, 1d), date, time or unix time. first
+      call: leave it out for the last 30 minutes, or say how far back (24h at most)'
+  llm_description: 'the cursor of the previous answer, or a delay (1h, 90m, 1d), date, time or unix time.
+    first call: leave it out for the last 30 minutes, or say how far back (24h at most)'
+  form: llm
+- name: min_usd
+  type: number
+  required: false
+  label:
+    en_US: Min usd
+  human_description:
+    en_US: smallest bet in dollars (default 10000)
+  llm_description: smallest bet in dollars (default 10000)
+  form: llm
+  min: 1000
+  max: 1000000
+- name: tracked_only
+  type: string
+  required: false
+  label:
+    en_US: Tracked only
+  human_description:
+    en_US: only the bets of polycool's tracked top traders (default false)
+  llm_description: only the bets of polycool's tracked top traders (default false)
+  form: llm
+- name: kind
+  type: select
+  required: false
+  label:
+    en_US: Kind
+  human_description:
+    en_US: 'bets (default): big bets; moves: price moves of the 200 most traded markets; all: both'
+  llm_description: 'bets (default): big bets; moves: price moves of the 200 most traded markets; all:
+    both'
+  form: llm
+  options:
+  - value: bets
+    label:
+      en_US: bets
+  - value: moves
+    label:
+      en_US: moves
+  - value: all
+    label:
+      en_US: all
+- name: min_move_c
+  type: number
+  required: false
+  label:
+    en_US: Min move c
+  human_description:
+    en_US: smallest price move over the last hour, in cents, for kind moves or all (default 10)
+  llm_description: smallest price move over the last hour, in cents, for kind moves or all (default 10)
+  form: llm
+  min: 5
+  max: 50
+- name: wait
+  type: number
+  required: false
+  label:
+    en_US: Wait
+  human_description:
+    en_US: 'seconds to wait for a new alert when there is none yet (0 to 25, default 0): the answer comes
+      as soon as one lands'
+  llm_description: 'seconds to wait for a new alert when there is none yet (0 to 25, default 0): the answer
+    comes as soon as one lands'
+  form: llm
+  min: 0
+  max: 25
+- name: limit
+  type: number
+  required: false
+  label:
+    en_US: Limit
+  human_description:
+    en_US: rows to return, 1 to 50 (default 20)
+  llm_description: rows to return, 1 to 50 (default 20)
+  form: llm
+  min: 1
+  max: 50
+extra:
+  python:
+    source: tools/alerts.py

@@ -17,8 +17,10 @@ parameters:
   label:
     en_US: Trader
   human_description:
-    en_US: trader name, slug from search_traders, or wallet address (0x...)
-  llm_description: trader name, slug from search_traders, or wallet address (0x...)
+    en_US: trader name, slug from search_traders, wallet address (0x...), X handle or a pasted polymarket.com
+      profile link
+  llm_description: trader name, slug from search_traders, wallet address (0x...), X handle or a pasted
+    polymarket.com profile link
   form: llm
 - name: recent
   type: number
@@ -31,6 +33,30 @@ parameters:
   form: llm
   min: 0
   max: 10
+- name: positions
+  type: number
+  required: false
+  label:
+    en_US: Positions
+  human_description:
+    en_US: how many open bets to include for a tracked trader, biggest first, read live, 0 to 20 (default
+      5)
+  llm_description: how many open bets to include for a tracked trader, biggest first, read live, 0 to
+    20 (default 5)
+  form: llm
+  min: 0
+  max: 20
+- name: market
+  type: string
+  required: false
+  label:
+    en_US: Market
+  human_description:
+    en_US: 'optional: a polymarket.com link, a slug or words for one event. adds in_market: what this
+      trader holds and held in it (shares, entry price, value, profit) and their trades in it'
+  llm_description: 'optional: a polymarket.com link, a slug or words for one event. adds in_market: what
+    this trader holds and held in it (shares, entry price, value, profit) and their trades in it'
+  form: llm
 extra:
   python:
     source: tools/trader_profile.py
