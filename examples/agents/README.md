@@ -23,6 +23,8 @@ Each file is a complete agent that answers a Polymarket question with the 14 too
 | Claude API (MCP connector, no MCP client) | [claude_api_mcp_connector.py](claude_api_mcp_connector.py) | `python claude_api_mcp_connector.py "what are whales buying today?"` |
 | Spring AI (Java) | [spring_ai_agent](spring_ai_agent/src/main/java/com/example/polymarket/PolymarketAgent.java) | `cd spring_ai_agent && mvn -q spring-boot:run -Dspring-boot.run.arguments="who are the best NBA traders?"` |
 | Go (official MCP SDK, no model) | [go_mcp_client](go_mcp_client/main.go) | `cd go_mcp_client && go mod tidy && go run . "bitcoin"` |
+| TypeScript (official MCP SDK, no model) | [typescript_mcp_client](typescript_mcp_client/mcp_client.mjs) | `cd typescript_mcp_client && npm i @modelcontextprotocol/sdk && node mcp_client.mjs "bitcoin"` |
+| Java (official MCP SDK, no model) | [java_mcp_client](java_mcp_client/src/main/java/com/example/polymarket/PolymarketClient.java) | `cd java_mcp_client && mvn -q compile exec:java -Dexec.args="bitcoin"` |
 
 The packages to install and the key to set are in the first lines of each file. Swap the model for any other one the framework supports.
 
