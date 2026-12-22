@@ -63,7 +63,7 @@ claude.ai: download [polymarket-skill.zip](polymarket-skill.zip), then Settings 
 
 ## In your own agent
 
-[Ready-to-run examples](examples/agents), a few lines each: LangChain, OpenAI Agents SDK, Pydantic AI, LlamaIndex, CrewAI, Google ADK, Vercel AI SDK, Mastra, Agno, Haystack, Strands Agents, Semantic Kernel, smolagents, LangGraph.js, Microsoft Agent Framework, plus a Go client on the official MCP SDK.
+[Ready-to-run examples](examples/agents), a few lines each: LangChain, OpenAI Agents SDK, Pydantic AI, LlamaIndex, CrewAI, Google ADK, Vercel AI SDK, Mastra, Agno, Haystack, Strands Agents, Semantic Kernel, smolagents, LangGraph.js, Microsoft Agent Framework, DSPy, plus a Go client on the official MCP SDK.
 
 ## Google Sheets
 
