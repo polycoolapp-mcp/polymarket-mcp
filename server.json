@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.polycoolapp/polymarket",
   "title": "Polycool Polymarket MCP",
-  "description": "Free Polymarket data: market odds, top traders, live trades, smart money, whale trades, leaderboard.",
-  "version": "0.1.11",
+  "description": "Free Polymarket data: odds, top traders, smart money, whale bets, live alerts, Kalshi price gaps.",
+  "version": "0.1.25",
   "websiteUrl": "https://polycoolapp.com/polymarket-mcp",
   "remotes": [
     {

@@ -162,6 +162,22 @@ REST: `GET /api/v1/smart-money`, example: https://polycoolapp.com/api/v1/smart-m
 | view | string: summary, consensus, contested, net_buys, net_sells, most_active, largest | summary (default) = totals plus the top rows of each list; or one full list |
 | limit | integer | rows to return, 1 to 12 (default 5) |
 
+### get_alerts
+
+live polymarket alerts: every bet of $10,000 or more (min_usd) placed since your last call, newest first, with polycool's tracked top traders flagged (their all-time profit given); with kind moves or all, also the most traded markets whose price moved 10 cents or more (min_move_c) in the last hour. call it once without since, then pass back the cursor it returns as since: once a minute is plenty, or add wait (up to 25 s) to get the next alert as soon as it lands. tracked_only keeps the bets of tracked top traders only. read live from polymarket.
+
+REST: `GET /api/v1/alerts`, example: https://polycoolapp.com/api/v1/alerts
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| since | string | the cursor of the previous answer, or a delay (1h, 90m, 1d), date, time or unix time. first call: leave it out for the last 30 minutes, or say how far back (24h at most) |
+| min_usd | number | smallest bet in dollars (default 10000) |
+| tracked_only | boolean | only the bets of polycool's tracked top traders (default false) |
+| kind | string: bets, moves, all | bets (default): big bets; moves: price moves of the 200 most traded markets; all: both |
+| min_move_c | number | smallest price move over the last hour, in cents, for kind moves or all (default 10) |
+| wait | integer | seconds to wait for a new alert when there is none yet (0 to 25, default 0): the answer comes as soon as one lands |
+| limit | integer | rows to return, 1 to 50 (default 20) |
+
 ### get_whale_trades
 
 polymarket whale tracker: every trade of $10,000 or more in the last 24 hours. largest = the biggest bets, latest = the most recent, markets = where whales put the most money, wallets = the biggest whale wallets. refreshed every 30 minutes.
@@ -206,23 +222,26 @@ REST: `GET /api/v1/markets`, example: https://polycoolapp.com/api/v1/markets?q=f
 | sort | string: trending, movers, ending_soon | without q: trending (default) = most traded in the last 24 hours; movers = biggest price change over 24 hours, up or down (no matches, no market in its last day); ending_soon = ends within the next hours (see hours), most traded first |
 | category | string: politics, elections, geopolitics, sports, esports, soccer, tennis, basketball, nba, nfl, crypto, economy, finance, tech, ai, culture, weather | without q: keep one category |
 | hours | integer | with sort ending_soon: how far ahead, 1 to 168 hours (default 24) |
+| among_top | integer | with sort movers: rank the moves among the N most traded open markets of the last 24 hours, games included (e.g. 100) |
 | status | string: active, closed | with q: active = open markets (default), closed = resolved or ended |
 | limit | integer | rows to return, 1 to 10 (default 5) |
 | markets_per_event | integer | markets shown per event, most likely first (a match: most traded first), 1 to 20 (default 5) |
 
 ### get_market
 
-read one polymarket event in full with its price history: give a polymarket.com link or a slug from search_markets. returns every outcome's price (0.62 = 62% implied probability), bid, ask and spread, volume, liquidity, end date and resolution rules, the result once resolved, and the price history of the most likely outcomes. also says who holds it: the biggest holders of each side (yes and no), with the tracked top traders among them, their all-time profit and edge, and who is buying now: its latest trades of $500 or more and which side the money went to over 24 hours and 7 days. and its order book: what buying or selling $100, $1,000, $10,000 (or size_usd) really costs, average price and slippage. with at (a past date or 7d): every market's price then and its change since. read live from polymarket.
+read one polymarket event in full with its price history: give it in plain words (fed decision in january, 2028 democratic nominee), a slug, a polymarket.com link or an id (condition id from a trade), no search needed first. returns every outcome's price (0.62 = 62% implied probability), bid, ask and spread, volume, liquidity, end date and resolution rules, the result once resolved, and the price history of the most likely outcomes. also says who holds it: the biggest holders of each side (yes and no), with the tracked top traders among them, their all-time profit and edge, and who is buying now: its latest trades of $500 or more and which side the money went to over 24 hours and 7 days. and its order book: what buying or selling $100, $1,000, $10,000 (or size_usd) really costs, average price and slippage. while a result is being settled: whether it is proposed or disputed at the uma oracle. and the same event on kalshi when one matches: each outcome's kalshi bid and ask, and the gap. with at (a past date or 7d): every market's price then and its change since. read live from polymarket.
 
 REST: `GET /api/v1/market`, example: https://polycoolapp.com/api/v1/market?market=fed-decision-in-january-20260729233815502&history=1w
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| market (required) | string | a polymarket.com event or market link, or a slug, e.g. fed-decision-in-january. plain words work too: the most traded matching event is taken |
-| history | string: 1d, 1w, 1m, max, none | price history window: 1d (hourly), 1w (every 4 hours, default), 1m or max (daily), none to skip it |
+| market (required) | string | a polymarket.com link, a slug (fed-decision-in-january), a market's condition id (0x...), outcome token id, or market or event number. plain words work too: the most traded matching event is taken |
+| history | string: 1h, 6h, 1d, 1w, 1m, max, none | price history window: 1h (every minute), 6h (every 5 minutes), 1d (hourly), 1w (every 4 hours, default), 1m or max (daily), none to skip it |
 | limit | integer | markets listed for an event with several outcomes, most likely first, 1 to 30 (default 10); the first 2 get a full price history, the next 2 a summary |
 | holders | integer | biggest holders listed per side of the first market, 0 to 20 (default 5, 0 to skip). link one market of the event to get its holders |
 | trades | integer | latest big trades ($500 or more) listed for the first market, 0 to 20 (default 5, 0 to skip) |
+| trades_min_usd | number | smallest trade listed in trades, in dollars (default 500; 1 for every trade) |
+| kalshi | boolean | set the same event on kalshi beside it when one matches, with each outcome's kalshi price and the gap (default true) |
 | depth | boolean | order book of the first market (default true; false on the REST API unless asked): what buying or selling $100, $1,000 and $10,000 really costs (average price, slippage in cents) and the money near the best price |
 | size_usd | number | also price a buy and a sale of this many dollars in the order book |
 | at | string | a past date (2024-10-01), time (2024-10-01T18:00Z) or delay (7d, 12h, 3w): adds each listed market's price at that moment and its change since, in one call |
