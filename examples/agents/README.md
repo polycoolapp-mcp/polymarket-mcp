@@ -19,6 +19,7 @@ Each file is a complete agent that answers a Polymarket question with the 14 too
 | smolagents | [smolagents_agent.py](smolagents_agent.py) | `python smolagents_agent.py "what are top traders buying?"` |
 | LangGraph.js | [langgraph_agent.mjs](langgraph_agent.mjs) | `node langgraph_agent.mjs "odds on the next Fed decision?"` |
 | Microsoft Agent Framework | [microsoft_agent_framework.py](microsoft_agent_framework.py) | `python microsoft_agent_framework.py "who are the best NBA traders?"` |
+| DSPy | [dspy_agent.py](dspy_agent.py) | `python dspy_agent.py "who are the best soccer traders?"` |
 | Go (official MCP SDK, no model) | [go_mcp_client](go_mcp_client/main.go) | `cd go_mcp_client && go mod tidy && go run . "bitcoin"` |
 
 The packages to install and the key to set are in the first lines of each file. Swap the model for any other one the framework supports.
