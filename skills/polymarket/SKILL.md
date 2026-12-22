@@ -19,7 +19,7 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 | Odds on a topic ("Fed rate", "bitcoin 150k", "Super Bowl") | `search_markets` | `GET /api/v1/markets?q=fed%20rate` |
 | Which odds moved most in 24 hours | `search_markets` with `sort` movers | `GET /api/v1/markets?sort=movers&category=politics` |
 | What is trending, or ending soon | `search_markets` without `q` | `GET /api/v1/markets?sort=ending_soon&category=sports&hours=6` |
-| One market in full, price history, biggest holders | `get_market` | `GET /api/v1/market?market=<slug or polymarket.com link>&history=1w` |
+| One market in full, price history, biggest holders, Kalshi price of the same event | `get_market` | `GET /api/v1/market?market=<slug or polymarket.com link>&history=1w` |
 | Who holds a market, and who is buying it now | `get_market` (holders, trades of $500 or more, money flow) | `GET /api/v1/market?market=<slug>&history=none&trades=10` |
 | Today on Polymarket in one call | `get_brief` | `GET /api/v1/brief` |
 | Best traders in a category | `get_top_traders` | `GET /api/v1/top-traders?category=sports` |
@@ -32,6 +32,7 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 | Large trades ($10k+, 24 h) | `get_whale_trades` | `GET /api/v1/whale-trades?view=latest` |
 | Volume, open interest, monthly history | `get_polymarket_stats` | `GET /api/v1/stats?monthly=12` |
 | Polymarket vs Kalshi price gaps (NBA, NFL, NHL) | `get_arbitrage` | `GET /api/v1/arbitrage?league=nba` |
+| Big bets and price jumps as they happen | `get_alerts` (pass back `cursor` as `since`) | `GET /api/v1/alerts?min_usd=10000&kind=all` |
 
 ## Parameters worth knowing
 
@@ -43,6 +44,7 @@ To add the MCP server: Claude Code `claude mcp add --transport http polycool htt
 - `leaderboard` `period`: day (default), week, month, all.
 - `smart-money` `view`: summary (default), consensus, contested, net_buys, net_sells, most_active, largest.
 - `whale-trades` `view`: largest (default), latest, markets, wallets.
+- `alerts`: `since` = the `cursor` of the previous answer (or a delay like 1h), `min_usd` (default 10000), `tracked_only`, `kind` bets (default), moves or all, `min_move_c` 5 to 50, `wait` 0 to 25 seconds, `limit` 1 to 50. Once a minute is plenty.
 
 ## Recipes
 
