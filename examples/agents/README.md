@@ -25,6 +25,9 @@ Each file is a complete agent that answers a Polymarket question with the 14 too
 | Go (official MCP SDK, no model) | [go_mcp_client](go_mcp_client/main.go) | `cd go_mcp_client && go mod tidy && go run . "bitcoin"` |
 | TypeScript (official MCP SDK, no model) | [typescript_mcp_client](typescript_mcp_client/mcp_client.mjs) | `cd typescript_mcp_client && npm i @modelcontextprotocol/sdk && node mcp_client.mjs "bitcoin"` |
 | Java (official MCP SDK, no model) | [java_mcp_client](java_mcp_client/src/main/java/com/example/polymarket/PolymarketClient.java) | `cd java_mcp_client && mvn -q compile exec:java -Dexec.args="bitcoin"` |
+| AutoGen AgentChat | [autogen_agent.py](autogen_agent.py) | `python autogen_agent.py "who are the most profitable traders this week?"` |
+| Ruby (official MCP SDK, no model) | [ruby_mcp_client](ruby_mcp_client/polymarket_client.rb) | `gem install mcp faraday && ruby ruby_mcp_client/polymarket_client.rb "bitcoin"` |
+| PHP (official MCP SDK, no model) | [php_mcp_client](php_mcp_client/polymarket_client.php) | `cd php_mcp_client && composer require mcp/sdk guzzlehttp/guzzle && php polymarket_client.php "bitcoin"` |
 
 The packages to install and the key to set are in the first lines of each file. Swap the model for any other one the framework supports.
 
