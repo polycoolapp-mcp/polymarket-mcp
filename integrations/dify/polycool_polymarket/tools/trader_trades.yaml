@@ -26,10 +26,10 @@ parameters:
   label:
     en_US: Since
   human_description:
-    en_US: 'only trades after this point: the cursor of the previous answer, a unix time in seconds or
-      an ISO date. default: the last 24 hours'
-  llm_description: 'only trades after this point: the cursor of the previous answer, a unix time in seconds
-    or an ISO date. default: the last 24 hours'
+    en_US: 'only trades after this point: the cursor of the previous answer, or a delay (1h, 2d), date
+      or unix time (30 days back at most). default: the last 24 hours'
+  llm_description: 'only trades after this point: the cursor of the previous answer, or a delay (1h, 2d),
+    date or unix time (30 days back at most). default: the last 24 hours'
   form: llm
 - name: limit
   type: number
