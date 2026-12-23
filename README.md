@@ -125,7 +125,7 @@ REST: `GET /api/v1/trader-trades`, example: https://polycoolapp.com/api/v1/trade
 | Parameter | Type | Description |
 | --- | --- | --- |
 | traders (required) | array | 1 to 10 names, slugs, wallet addresses or polymarket.com profile links |
-| since | string | only trades after this point: the cursor of the previous answer, a unix time in seconds or an ISO date. default: the last 24 hours |
+| since | string | only trades after this point: the cursor of the previous answer, or a delay (1h, 2d), date or unix time (30 days back at most). default: the last 24 hours |
 | limit | integer | trades to return, newest first, 1 to 50 (default 20) |
 
 ### get_top_traders
@@ -231,7 +231,7 @@ REST: `GET /api/v1/markets`, example: https://polycoolapp.com/api/v1/markets?q=f
 
 read one polymarket event in full with its price history: give it in plain words (fed decision in january, 2028 democratic nominee), a slug, a polymarket.com link or an id (condition id from a trade), no search needed first. returns every outcome's price (0.62 = 62% implied probability), bid, ask and spread, volume, liquidity, end date and resolution rules, the result once resolved, and the price history of the most likely outcomes. also says who holds it: the biggest holders of each side (yes and no), with the tracked top traders among them, their all-time profit and edge, and who is buying now: its latest trades of $500 or more and which side the money went to over 24 hours and 7 days. and its order book: what buying or selling $100, $1,000, $10,000 (or size_usd) really costs, average price and slippage. while a result is being settled: whether it is proposed or disputed at the uma oracle. and the same event on kalshi when one matches: each outcome's kalshi bid and ask, and the gap. with at (a past date or 7d): every market's price then and its change since. read live from polymarket.
 
-REST: `GET /api/v1/market`, example: https://polycoolapp.com/api/v1/market?market=fed-decision-in-january-20260729233815502&history=1w
+REST: `GET /api/v1/market`, example: https://polycoolapp.com/api/v1/market?market=republican-presidential-nominee-2028&history=1w
 
 | Parameter | Type | Description |
 | --- | --- | --- |
