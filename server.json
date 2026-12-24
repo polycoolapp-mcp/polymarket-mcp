@@ -3,7 +3,7 @@
   "name": "com.polycoolapp/polymarket",
   "title": "Polycool Polymarket MCP",
   "description": "Free Polymarket data: odds, top traders, smart money, whale bets, live alerts, Kalshi price gaps.",
-  "version": "0.1.27",
+  "version": "0.1.28",
   "websiteUrl": "https://polycoolapp.com/polymarket-mcp",
   "remotes": [
     {
